@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masegtra.com/sitemap.xml
