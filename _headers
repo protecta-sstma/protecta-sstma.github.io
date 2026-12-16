@@ -1,0 +1,13 @@
+# Cabeceras que Cloudflare Pages agrega a cada respuesta del sitio.
+# Se complementan con lo configurado en la zona de Cloudflare:
+# HSTS y nosniff (SSL/TLS > Edge Certificates) y la regla
+# "Cabeceras de seguridad" (X-Frame-Options, frame-ancestors, Permissions-Policy).
+# La política de contenido completa (CSP) está en la etiqueta meta de index.html y 404.html.
+
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+
+# La copia en *.pages.dev no debe aparecer en buscadores; el sitio oficial es masegtra.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

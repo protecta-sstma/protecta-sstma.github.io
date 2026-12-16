@@ -1,6 +1,6 @@
 # Sitio web de MASEGTRA
 
-Sitio estático de una sola página, publicado con GitHub Pages en https://masegtra.com.
+Sitio estático de una sola página, publicado con Cloudflare Pages en https://masegtra.com. Cloudflare publica cada cambio que entra a `main`.
 
 - `index.html`: todo el sitio (HTML y CSS en un solo archivo, sin JavaScript ni formularios).
 - `404.html`: página para enlaces que no existen.
@@ -8,11 +8,19 @@ Sitio estático de una sola página, publicado con GitHub Pages en https://maseg
 - `fuentes/`: Montserrat y Source Sans 3 servidas desde el propio sitio, con su licencia OFL.
 - `favicon.png`, `apple-touch-icon.png`: íconos. `masegtra-logo.png`, `masegtra-simbolo.png` y `ukan-logo.png` son los originales de marca en alta resolución.
 - `robots.txt`, `sitemap.xml`: para buscadores. `.well-known/security.txt`: a quién reportar un problema de seguridad (vence el 31-dic-2027, hay que renovarlo).
-- `.nojekyll`: GitHub Pages publica los archivos tal cual, sin procesarlos.
+- `_headers`: cabeceras de seguridad que agrega Cloudflare Pages (este archivo no se publica como página).
+- `CNAME` y `.nojekyll`: configuración de GitHub Pages, que queda como respaldo mientras termina el cambio a Cloudflare.
 
 Este repositorio es **público**: aquí solo va el sitio. Nada de secretos, datos de clientes ni código de UKAN.
 
 Para cambiar un texto: editar `index.html`, hacer commit en `main` y esperar 1 o 2 minutos.
+
+## Publicación
+
+- Cloudflare Pages, proyecto conectado a este repositorio: rama `main`, sin comando de compilación (`exit 0`), carpeta de salida `/`.
+- Dominios del proyecto: `masegtra.com` y `www.masegtra.com`, con la nube naranja (proxy) de Cloudflare.
+- En la zona de Cloudflare: HSTS de 6 meses sin subdominios ni preload, nosniff, y la regla de respuesta "Cabeceras de seguridad".
+- Mientras el sitio pase por Cloudflare no se debe apagar el proxy ni quitar el HTTPS, porque HSTS haría que los navegadores no abran el sitio.
 
 ## Reglas del sitio
 
