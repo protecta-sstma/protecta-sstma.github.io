@@ -356,6 +356,8 @@
       if (vista) vista.hidden = !activa;
       if (texto) texto.hidden = !activa;
     });
+    var cuenta = document.getElementById('barra-cuenta');
+    if (cuenta && p.getAttribute('data-cuenta')) cuenta.textContent = p.getAttribute('data-cuenta');
     if (enfocar) p.focus();
   }
   pestanas.forEach(function (p, i) {

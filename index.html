@@ -221,16 +221,16 @@
     </div>
 
     <div class="pestanas" role="tablist" aria-label="Pantallas de UKAN">
-      <button type="button" role="tab" id="pestana-inicio" aria-controls="vista-inicio" data-texto="texto-inicio" aria-selected="true" tabindex="0">Inicio del responsable SST</button>
-      <button type="button" role="tab" id="pestana-expediente" aria-controls="vista-expediente" data-texto="texto-expediente" aria-selected="false" tabindex="-1">Expediente de un estándar</button>
-      <button type="button" role="tab" id="pestana-panel" aria-controls="vista-panel" data-texto="texto-panel" aria-selected="false" tabindex="-1">Panel de MASEGTRA</button>
+      <button type="button" role="tab" id="pestana-inicio" data-cuenta="Empresa de ejemplo S.A.S." aria-controls="vista-inicio" data-texto="texto-inicio" aria-selected="true" tabindex="0">Inicio del responsable SST</button>
+      <button type="button" role="tab" id="pestana-expediente" data-cuenta="Empresa de ejemplo S.A.S." aria-controls="vista-expediente" data-texto="texto-expediente" aria-selected="false" tabindex="-1">Expediente de un estándar</button>
+      <button type="button" role="tab" id="pestana-panel" data-cuenta="MASEGTRA" aria-controls="vista-panel" data-texto="texto-panel" aria-selected="false" tabindex="-1">Panel de MASEGTRA</button>
     </div>
     <p class="explica" id="texto-inicio">El anillo de la empresa, con lo vencido y lo pendiente primero. Cada fila lleva al expediente del estándar.</p>
     <p class="explica" id="texto-expediente" hidden>Qué pide la norma, el soporte en su nube, quién responde, quién aprueba y la historia de cada cambio. Pruebe el botón azul.</p>
     <p class="explica" id="texto-panel" hidden>Lo estamos construyendo: el equipo de MASEGTRA verá el avance de cada cliente solo en cifras, nunca sus documentos ni los datos de su personal.</p>
 
     <figure class="app" aria-label="Pantallas de UKAN con datos ficticios">
-      <div class="app-barra"><span class="palabra-ukan">UKAN</span><span>Empresa de ejemplo S.A.S.</span><span class="ficticio">Datos ficticios</span></div>
+      <div class="app-barra"><span class="palabra-ukan">UKAN</span><span id="barra-cuenta">Empresa de ejemplo S.A.S.</span><span class="ficticio">Datos ficticios</span></div>
       <div class="app-main">
 
         <div class="vista" id="vista-inicio" role="tabpanel" aria-labelledby="pestana-inicio" tabindex="0">
