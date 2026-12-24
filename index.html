@@ -112,10 +112,10 @@
       </div>
       <div>
         <ul class="etapas" aria-label="Etapas del ciclo">
-          <li><button type="button" data-elegir-etapa="P" aria-pressed="false"><span class="punto punto-P"></span>Planear<span class="peso">25 %</span></button></li>
-          <li><button type="button" data-elegir-etapa="H" aria-pressed="false"><span class="punto punto-H"></span>Hacer<span class="peso">60 %</span></button></li>
-          <li><button type="button" data-elegir-etapa="V" aria-pressed="false"><span class="punto punto-V"></span>Verificar<span class="peso">5 %</span></button></li>
-          <li><button type="button" data-elegir-etapa="A" aria-pressed="false"><span class="punto punto-A"></span>Actuar<span class="peso">10 %</span></button></li>
+          <li><button type="button" data-elegir-etapa="P" aria-pressed="false"><span class="punto punto-P"></span>Planear<span class="peso">25&nbsp;%</span></button></li>
+          <li><button type="button" data-elegir-etapa="H" aria-pressed="false"><span class="punto punto-H"></span>Hacer<span class="peso">60&nbsp;%</span></button></li>
+          <li><button type="button" data-elegir-etapa="V" aria-pressed="false"><span class="punto punto-V"></span>Verificar<span class="peso">5&nbsp;%</span></button></li>
+          <li><button type="button" data-elegir-etapa="A" aria-pressed="false"><span class="punto punto-A"></span>Actuar<span class="peso">10&nbsp;%</span></button></li>
         </ul>
       </div>
       <p class="detalle-etapa" id="detalle-etapa" aria-live="polite"><b>Elija una etapa</b>Así se reparte el puntaje de los estándares mínimos.</p>
@@ -133,17 +133,14 @@
     </div>
     <div class="dolores">
       <article class="dolor revelar">
-        <span class="num">01</span>
         <h3>Información dispersa</h3>
         <p>Soportes repartidos entre correos, carpetas y memorias, sin una estructura común entre áreas y sedes.</p>
       </article>
       <article class="dolor revelar">
-        <span class="num">02</span>
         <h3>Evidencia que nadie revisa</h3>
         <p>Actas del COPASST, capacitaciones, exámenes médicos y aportes del personal que se miran solo antes de la auditoría.</p>
       </article>
       <article class="dolor revelar">
-        <span class="num">03</span>
         <h3>Hallazgos que se veían venir</h3>
         <p>Observaciones de auditores, la ARL o los clientes por faltantes que se podían ver semanas antes.</p>
       </article>
@@ -253,11 +250,13 @@
         <div class="app-cuerpo">
           <div class="app-menu" aria-hidden="true">
             <b>UKAN</b>
-            <ul><li class="actual">Inicio</li><li>Avisos</li></ul>
+            <ul><li data-menu="inicio" class="actual">Inicio</li><li>Avisos</li></ul>
             <small>Cumplimiento</small>
-            <ul><li>Estándares</li><li>Autoevaluación</li><li>Indicadores</li></ul>
+            <ul><li data-menu="estandar">Estándares</li><li data-menu="autoevaluacion">Autoevaluación</li><li>Indicadores</li></ul>
             <small>Empresa</small>
             <ul><li>Ficha</li><li>Personal</li><li>Comités</li></ul>
+            <small>MASEGTRA</small>
+            <ul><li data-menu="panel">Empresas</li></ul>
           </div>
           <div class="app-main">
 
@@ -372,25 +371,21 @@
     </div>
     <div class="servicios">
       <article class="servicio revelar">
-        <span class="num">01</span>
         <h3>Diagnóstico y organización documental</h3>
         <p>Revisamos la información SST-MA de su organización y la dejamos ordenada en una estructura común, dentro de su propia nube.</p>
         <ul><li>Inventario de soportes y faltantes</li><li>Carpetas por área, sede y periodo</li></ul>
       </article>
       <article class="servicio revelar">
-        <span class="num">02</span>
         <h3>Sistema de Gestión SST</h3>
         <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
         <ul><li>Autoevaluación y plan de mejoramiento</li><li>Plan anual, COPASST o Vigía y Comité de Convivencia</li><li>Matriz documental y personal</li></ul>
       </article>
       <article class="servicio revelar">
-        <span class="num">03</span>
         <h3>Gestión ambiental</h3>
         <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
         <ul><li>Control de evidencias ambientales</li><li>Seguimiento a observaciones</li></ul>
       </article>
       <article class="servicio revelar">
-        <span class="num">04</span>
         <h3>Auditoría interna e informes</h3>
         <p>Revisión independiente antes de entregar, y el informe SST-MA consolidado para directivos, auditores o la entidad contratante.</p>
         <ul><li>Lista de faltantes con responsable</li><li>Informe con estructura común</li></ul>

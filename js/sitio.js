@@ -68,7 +68,7 @@
       return;
     }
     var e = ETAPAS[clave];
-    centro.innerHTML = '<b>' + e.peso + '</b><span>' + e.nombre + '</span>';
+    centro.innerHTML = '<b>' + e.peso.replace(' ', '\u00a0') + '</b><span>' + e.nombre + '</span>';
     detalle.innerHTML = '<b>' + e.nombre + ' · ' + e.peso + ' del puntaje</b>' + e.texto;
   }
   botonesEtapa.forEach(function (b) {
@@ -176,6 +176,10 @@
       var texto = document.getElementById(otra.getAttribute('data-texto'));
       if (vista) vista.hidden = !activa;
       if (texto) texto.hidden = !activa;
+    });
+    var clave = p.getAttribute('aria-controls').replace('vista-', '');
+    document.querySelectorAll('[data-menu]').forEach(function (li) {
+      li.classList.toggle('actual', li.getAttribute('data-menu') === clave);
     });
     if (enfocar) p.focus();
   }
