@@ -1,9 +1,141 @@
-// masegtra.com · interacciones de la página. Sin librerías ni servicios externos: nada sale del navegador.
+// masegtra.com · interacciones. Sin librerías ni servicios externos: nada sale del navegador.
+// Lista de los 60 estándares (Res. 0312 de 2019), copiada de ukan/diseno/prototipo/std.json.
+// Columnas: código, nombre, ciclo PHVA, listas donde aparece (1 = 7 estándares, 2 = 21, 4 = 60).
 (function () {
   'use strict';
   var raiz = document.documentElement;
   raiz.classList.add('js');
   var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var STD = [
+    ["1.1.1", "Responsable del SG-SST designado", "P", 7],
+    ["1.1.2", "Responsabilidades en SST asignadas a todos los niveles", "P", 4],
+    ["1.1.3", "Recursos asignados al SG-SST", "P", 6],
+    ["1.1.4", "Afiliación al Sistema General de Riesgos Laborales", "P", 7],
+    ["1.1.5", "Trabajadores de alto riesgo identificados y pensión especial", "P", 4],
+    ["1.1.6", "COPASST o Vigía de SST conformado", "P", 6],
+    ["1.1.7", "COPASST o Vigía de SST capacitado", "P", 4],
+    ["1.1.8", "Comité de Convivencia Laboral conformado", "P", 6],
+    ["1.2.1", "Programa de capacitación en promoción y prevención", "P", 7],
+    ["1.2.2", "Inducción y reinducción en SST", "P", 4],
+    ["1.2.3", "Responsable del SG-SST con curso virtual de 50 horas", "P", 4],
+    ["2.1.1", "Política de SST firmada, fechada y comunicada al COPASST o Vigía de SST", "P", 6],
+    ["2.2.1", "Objetivos del SG-SST claros, medibles y con metas", "P", 4],
+    ["2.3.1", "Evaluación inicial e identificación de prioridades", "P", 4],
+    ["2.4.1", "Plan anual de trabajo con objetivos, metas, responsables, recursos y cronograma, firmado", "P", 7],
+    ["2.5.1", "Archivo y retención documental del SG-SST", "P", 6],
+    ["2.6.1", "Rendición de cuentas sobre el desempeño", "P", 4],
+    ["2.7.1", "Matriz legal actualizada", "P", 4],
+    ["2.8.1", "Mecanismos de comunicación y autorreporte", "P", 4],
+    ["2.9.1", "Criterios SST para la adquisición de productos y servicios", "P", 4],
+    ["2.10.1", "Evaluación y selección de proveedores y contratistas", "P", 4],
+    ["2.11.1", "Gestión del cambio", "P", 4],
+    ["3.1.1", "Descripción sociodemográfica y diagnóstico de condiciones de salud", "H", 6],
+    ["3.1.2", "Actividades de promoción y prevención en salud", "H", 6],
+    ["3.1.3", "Perfiles de cargo informados al médico", "H", 4],
+    ["3.1.4", "Evaluaciones médicas ocupacionales según peligros y periodicidad", "H", 7],
+    ["3.1.5", "Custodia de historias clínicas", "H", 4],
+    ["3.1.6", "Restricciones y recomendaciones médico-laborales", "H", 6],
+    ["3.1.7", "Estilos de vida y entornos saludables", "H", 4],
+    ["3.1.8", "Agua potable, servicios sanitarios y disposición de basuras", "H", 4],
+    ["3.1.9", "Eliminación adecuada de residuos sólidos, líquidos o gaseosos", "H", 4],
+    ["3.2.1", "Reporte de accidentes y enfermedades laborales a ARL, EPS y Ministerio", "H", 6],
+    ["3.2.2", "Investigación de incidentes, accidentes y enfermedades laborales", "H", 6],
+    ["3.2.3", "Registro y análisis estadístico de accidentes y enfermedades", "H", 4],
+    ["3.3.1", "Indicador de frecuencia de accidentalidad", "H", 4],
+    ["3.3.2", "Indicador de severidad de accidentalidad", "H", 4],
+    ["3.3.3", "Indicador de mortalidad por accidente de trabajo", "H", 4],
+    ["3.3.4", "Indicador de prevalencia de enfermedad laboral", "H", 4],
+    ["3.3.5", "Indicador de incidencia de enfermedad laboral", "H", 4],
+    ["3.3.6", "Indicador de ausentismo por causa médica", "H", 4],
+    ["4.1.1", "Metodología de identificación de peligros y valoración de riesgos", "H", 7],
+    ["4.1.2", "Identificación de peligros con participación de todos los niveles", "H", 4],
+    ["4.1.3", "Identificación de sustancias carcinógenas o con toxicidad aguda", "H", 4],
+    ["4.1.4", "Mediciones ambientales (químicas, físicas, biológicas)", "H", 4],
+    ["4.2.1", "Medidas de prevención y control implementadas", "H", 5],
+    ["4.2.2", "Verificación de que los trabajadores aplican las medidas", "H", 4],
+    ["4.2.3", "Procedimientos de las tareas críticas", "H", 4],
+    ["4.2.4", "Inspecciones con participación del COPASST o Vigía de SST", "H", 4],
+    ["4.2.5", "Mantenimiento periódico de instalaciones, equipos y herramientas", "H", 6],
+    ["4.2.6", "Entrega de EPP, también a contratistas y subcontratistas", "H", 6],
+    ["5.1.1", "Plan de prevención, preparación y respuesta ante emergencias", "H", 6],
+    ["5.1.2", "Brigada de emergencias conformada, capacitada y dotada", "H", 6],
+    ["6.1.1", "Indicadores del SG-SST definidos", "V", 4],
+    ["6.1.2", "Auditoría anual al SG-SST", "V", 4],
+    ["6.1.3", "Revisión anual por la alta dirección", "V", 6],
+    ["6.1.4", "Planificación de la auditoría con el COPASST o Vigía de SST", "V", 4],
+    ["7.1.1", "Acciones preventivas y correctivas según resultados del SG-SST", "A", 4],
+    ["7.1.2", "Acciones de mejora según la revisión de la alta dirección", "A", 4],
+    ["7.1.3", "Acciones de mejora según investigaciones de accidentes y enfermedades", "A", 4],
+    ["7.1.4", "Plan de mejoramiento por requerimientos de autoridades y ARL", "A", 4]
+  ];
+  // Señales de estado, como en la señalización de seguridad: forma + palabra.
+  var SENAL = {
+    ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0e7c4a"/><path d="M5.5 10.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  var CICLOS = [['P', 'Planear'], ['H', 'Hacer'], ['V', 'Verificar'], ['A', 'Actuar']];
+  var PESO = { P: '25 %', H: '60 %', V: '5 %', A: '10 %' };
+  var BIT = { 7: 1, 21: 2, 60: 4 };
+  function estandaresDe(lista) {
+    return STD.filter(function (r) { return r[3] & BIT[lista]; }).map(function (r) {
+      return { c: r[0], n: r[1], k: r[2], s: 'base' };
+    });
+  }
+  function nombreCiclo(k) {
+    for (var i = 0; i < CICLOS.length; i++) if (CICLOS[i][0] === k) return CICLOS[i][1];
+    return '';
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // El anillo: marca de 54 sobre un radio de 198 (cuadro de 500), marca y media entre ciclos.
+  // Al día: marca completa. Pendiente: la mitad de afuera. Vencido: completa y sobresale 16.
+  function anillo(items, opciones) {
+    opciones = opciones || {};
+    var hueco = 1.5, C = 250, R = 198, largo = 54;
+    var grupos = CICLOS.map(function (c) {
+      return { k: c[0], items: items.filter(function (i) { return i.k === c[0]; }) };
+    }).filter(function (g) { return g.items.length; });
+    var unidades = items.length + hueco * grupos.length;
+    var paso = 2 * Math.PI / unidades;
+    var pos = hueco / 2, svg = '', n = 0;
+    function p(r, a) { return (C + r * Math.sin(a)).toFixed(1) + ' ' + (C - r * Math.cos(a)).toFixed(1); }
+    grupos.forEach(function (g) {
+      var s = '';
+      g.items.forEach(function (it, j) {
+        var a = (pos + j + 0.5) * paso;
+        var r1 = it.s === 'pend' ? R - largo * 0.55 : R - largo;
+        var r2 = it.s === 'venc' ? R + 16 : R;
+        var grosor = Math.min(20, paso * (R - largo / 2) * 0.62).toFixed(1);
+        s += '<path class="m m-' + it.s + '" d="M' + p(r1, a) + 'L' + p(r2, a) + '" stroke-width="' + grosor + '" data-i="' + (n++) + '"' +
+          (opciones.codigos ? ' data-c="' + esc(it.c) + '"' : '') + '/>';
+      });
+      pos += g.items.length + hueco;
+      svg += '<g class="tramo" data-k="' + g.k + '">' + s + '</g>';
+    });
+    return '<svg class="anillo" viewBox="34 34 432 432" aria-hidden="true" focusable="false">' + svg + '</svg>';
+  }
+  function pintar(caja, items, opciones) {
+    caja.insertAdjacentHTML('afterbegin', anillo(items, opciones));
+    var svg = caja.querySelector('svg.anillo');
+    if (opciones && opciones.entra && !menosMovimiento) {
+      caja.classList.add('entra');
+      svg.querySelectorAll('.m').forEach(function (m) { m.style.setProperty('--i', m.getAttribute('data-i')); });
+    }
+    return svg;
+  }
+  function cambiarAnillo(caja, items, opciones) {
+    var viejo = caja.querySelector('svg.anillo');
+    if (viejo) viejo.remove();
+    return pintar(caja, items, opciones);
+  }
+  function apagar(svg, k) {
+    svg.querySelectorAll('.tramo').forEach(function (t) { t.classList.toggle('off', k !== null && t.getAttribute('data-k') !== k); });
+  }
 
   // Menú del celular
   var botonMenu = document.getElementById('boton-menu');
@@ -15,82 +147,50 @@
       menu.hidden = abierto;
     });
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        menu.hidden = true;
-        botonMenu.setAttribute('aria-expanded', 'false');
-      }
+      if (e.target.closest('a')) { menu.hidden = true; botonMenu.setAttribute('aria-expanded', 'false'); }
     });
   }
 
-  // Anillo PHVA: cada etapa con su peso en la calificación de la Res. 0312
-  var ETAPAS = {
-    P: {
-      nombre: 'Planear',
-      peso: '25 %',
-      texto: 'Recursos y gestión integral del SG-SST: responsable con licencia, política y objetivos, evaluación inicial, plan anual de trabajo, archivo, rendición de cuentas, contratistas y gestión del cambio.'
-    },
-    H: {
-      nombre: 'Hacer',
-      peso: '60 %',
-      texto: 'Gestión de la salud, de los peligros y riesgos, y de las amenazas: exámenes médicos, accidentes e incidentes, matriz de peligros, medidas de prevención, plan de emergencias y brigada.'
-    },
-    V: {
-      nombre: 'Verificar',
-      peso: '5 %',
-      texto: 'Verificación del SG-SST: indicadores, auditoría anual y revisión por la alta dirección, con el COPASST al tanto.'
-    },
-    A: {
-      nombre: 'Actuar',
-      peso: '10 %',
-      texto: 'Mejoramiento: acciones preventivas y correctivas que salen de los indicadores, la auditoría, la investigación de accidentes y los requerimientos de la ARL o de las autoridades.'
+  // Portada: los 60 estándares, al día. Al pasar por una marca se ve qué estándar es.
+  var rPortada = document.getElementById('anillo-portada');
+  if (rPortada) {
+    var todos = estandaresDe(60).map(function (i) { i.s = 'ok'; return i; });
+    var svgPortada = pintar(rPortada, todos, { codigos: true, entra: true });
+    var centro = rPortada.querySelector('.centro');
+    var botones = document.querySelectorAll('[data-ciclo]');
+    var cicloElegido = null;
+    var CENTRO_INICIAL = centro.innerHTML;
+    function mostrarCiclo() {
+      if (cicloElegido === null) { centro.innerHTML = CENTRO_INICIAL; return; }
+      var cuantos = todos.filter(function (i) { return i.k === cicloElegido; }).length;
+      centro.innerHTML = '<b>' + cuantos + '</b><span>estándares de ' + nombreCiclo(cicloElegido) + ', ' + PESO[cicloElegido].replace(' ', '\u00a0') + ' del puntaje</span>';
     }
-  };
-  var anillo = document.querySelector('.anillo');
-  var botonesEtapa = document.querySelectorAll('[data-elegir-etapa]');
-  var detalle = document.getElementById('detalle-etapa');
-  var centro = anillo ? anillo.querySelector('.centro') : null;
-  var etapaActual = null;
-
-  function elegirEtapa(clave) {
-    if (!anillo || !detalle || !centro) return;
-    if (etapaActual === clave) clave = null;
-    etapaActual = clave;
-    anillo.classList.toggle('eligiendo', clave !== null);
-    anillo.querySelectorAll('.tramo').forEach(function (t) {
-      t.classList.toggle('activo', t.getAttribute('data-etapa') === clave);
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-ciclo');
+        cicloElegido = cicloElegido === k ? null : k;
+        botones.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-ciclo') === cicloElegido)); });
+        apagar(svgPortada, cicloElegido);
+        mostrarCiclo();
+      });
     });
-    botonesEtapa.forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-elegir-etapa') === clave));
+    svgPortada.addEventListener('mouseover', function (e) {
+      var c = e.target.getAttribute && e.target.getAttribute('data-c');
+      if (!c) return;
+      var it = todos.filter(function (i) { return i.c === c; })[0];
+      centro.innerHTML = '<b class="cod">' + esc(it.c) + '</b><span>' + esc(it.n) + '</span>';
     });
-    if (clave === null) {
-      centro.innerHTML = '<b>PHVA</b><span>Res. 0312</span>';
-      detalle.innerHTML = '<b>Elija una etapa</b>Así se reparte el puntaje de los estándares mínimos.';
-      return;
-    }
-    var e = ETAPAS[clave];
-    centro.innerHTML = '<b>' + e.peso.replace(' ', '\u00a0') + '</b><span>' + e.nombre + '</span>';
-    detalle.innerHTML = '<b>' + e.nombre + ' · ' + e.peso + ' del puntaje</b>' + e.texto;
-  }
-  botonesEtapa.forEach(function (b) {
-    b.addEventListener('click', function () { elegirEtapa(b.getAttribute('data-elegir-etapa')); });
-  });
-  if (anillo) {
-    anillo.querySelectorAll('.tramo').forEach(function (t) {
-      t.addEventListener('click', function () { elegirEtapa(t.getAttribute('data-etapa')); });
-    });
+    svgPortada.addEventListener('mouseleave', mostrarCiclo);
   }
 
-  // ¿Qué le aplica? La misma regla de UKAN (standardsListFor y committeeFor, paquete shared).
+  // ¿Qué le aplica? La misma regla de UKAN (standardsListFor, committeeFor y copasstSeats en @cca/shared).
   var trabajadores = document.getElementById('trabajadores');
   var deslizador = document.getElementById('trabajadores-rango');
   var clases = document.querySelectorAll('input[name="clase"]');
-  var cifra = document.getElementById('cifra-estandares');
-  var textoLista = document.getElementById('texto-lista');
-  var norma = document.getElementById('norma-lista');
-  var comite = document.getElementById('comite');
-  var normaComite = document.getElementById('norma-comite');
-  var marcas = document.querySelectorAll('[data-lista]');
+  var rCalculo = document.getElementById('anillo-calculo');
   var ROMANOS = ['I', 'II', 'III', 'IV', 'V'];
+  var ARTICULO = { 7: 'artículo 3', 21: 'artículo 9', 60: 'artículo 16' };
+  var listaActual = null;
 
   function listaPara(n, clase) {
     if (clase >= 4 || n > 50) return 60;
@@ -114,50 +214,50 @@
     return n;
   }
   function calcular(animar) {
-    if (!trabajadores || !cifra) return;
-    var n = leerTrabajadores();
-    var clase = claseElegida();
-    var lista = listaPara(n, clase);
-    var antes = cifra.textContent;
-    cifra.textContent = String(lista);
-    if (animar && antes !== String(lista) && !menosMovimiento) {
-      cifra.classList.remove('cambio');
-      void cifra.offsetWidth;
-      cifra.classList.add('cambio');
-    }
+    if (!trabajadores || !rCalculo) return;
+    var n = leerTrabajadores(), clase = claseElegida(), lista = listaPara(n, clase);
     var porque;
-    if (clase >= 4) porque = 'Por la clase de riesgo ' + ROMANOS[clase - 1] + ', sin importar el tamaño.';
-    else if (n > 50) porque = 'Más de 50 trabajadores, riesgo ' + ROMANOS[clase - 1] + '.';
-    else if (n <= 10) porque = 'Hasta 10 trabajadores, riesgo ' + ROMANOS[clase - 1] + '.';
-    else porque = 'De 11 a 50 trabajadores, riesgo ' + ROMANOS[clase - 1] + '.';
-    textoLista.innerHTML = '<b>estándares mínimos</b>' + porque;
-    norma.textContent = lista === 7 ? 'Resolución 0312 de 2019, artículo 3.' : lista === 21 ? 'Resolución 0312 de 2019, artículo 9.' : 'Resolución 0312 de 2019, artículo 16.';
+    if (clase >= 4) porque = 'por la clase de riesgo ' + ROMANOS[clase - 1] + ', sin importar el tamaño';
+    else if (n > 50) porque = 'por tener más de 50 trabajadores';
+    else if (n <= 10) porque = 'por tener hasta 10 trabajadores y riesgo ' + ROMANOS[clase - 1];
+    else porque = 'por tener de 11 a 50 trabajadores y riesgo ' + ROMANOS[clase - 1];
+    document.getElementById('dice-lista').innerHTML = 'A su empresa le aplican <b>' + lista + ' estándares mínimos</b>, ' + porque + '.';
+    document.getElementById('norma-lista').textContent = 'Resolución 0312 de 2019, ' + ARTICULO[lista] + '.';
+    var comite = document.getElementById('comite'), normaComite = document.getElementById('norma-comite');
     if (n >= 10) {
       var r = representantes(n);
-      comite.innerHTML = 'COPASST, con ' + r + (r === 1 ? ' representante' : ' representantes') + ' por la empresa y ' + r + ' por los trabajadores, cada uno con suplente.';
+      comite.textContent = 'COPASST, con ' + r + (r === 1 ? ' representante' : ' representantes') + ' por la empresa y ' + r + ' por los trabajadores, cada uno con suplente.';
       normaComite.textContent = 'Resolución 2013 de 1986, artículos 1 y 2.';
     } else {
-      comite.innerHTML = 'Vigía de Seguridad y Salud en el Trabajo, una persona.';
+      comite.textContent = 'Vigía de Seguridad y Salud en el Trabajo, una persona.';
       normaComite.textContent = 'Decreto 1295 de 1994, artículo 35.';
     }
-    marcas.forEach(function (m) { m.classList.toggle('esta', Number(m.getAttribute('data-lista')) === lista); });
+    if (lista !== listaActual) {
+      listaActual = lista;
+      var items = estandaresDe(lista).map(function (i) { i.s = 'lista'; return i; });
+      cambiarAnillo(rCalculo, items, { entra: animar });
+      rCalculo.querySelector('.centro').innerHTML = '<b>' + lista + '</b><span>estándares</span>';
+      document.getElementById('cuantos-lista').textContent = 'Ver los ' + lista + ' estándares';
+      var html = '';
+      CICLOS.forEach(function (c) {
+        var del = items.filter(function (i) { return i.k === c[0]; });
+        if (!del.length) return;
+        html += '<h4>' + c[1] + ' · ' + del.length + '</h4><ul>' + del.map(function (i) {
+          return '<li><b>' + esc(i.c) + '</b><span>' + esc(i.n) + '</span></li>';
+        }).join('') + '</ul>';
+      });
+      document.getElementById('detalle-lista').innerHTML = html;
+    }
   }
   if (trabajadores) {
-    trabajadores.addEventListener('input', function () {
-      if (deslizador) deslizador.value = String(Math.min(leerTrabajadores(), Number(deslizador.max)));
-      calcular(true);
-    });
+    function sincronizar() { if (deslizador) deslizador.value = String(Math.min(leerTrabajadores(), Number(deslizador.max))); }
+    trabajadores.addEventListener('input', function () { sincronizar(); calcular(true); });
     trabajadores.addEventListener('blur', function () { trabajadores.value = String(leerTrabajadores()); });
-    if (deslizador) {
-      deslizador.addEventListener('input', function () {
-        trabajadores.value = deslizador.value;
-        calcular(true);
-      });
-    }
+    if (deslizador) deslizador.addEventListener('input', function () { trabajadores.value = deslizador.value; calcular(true); });
     document.querySelectorAll('[data-paso]').forEach(function (b) {
       b.addEventListener('click', function () {
         trabajadores.value = String(Math.max(1, leerTrabajadores() + Number(b.getAttribute('data-paso'))));
-        if (deslizador) deslizador.value = String(Math.min(leerTrabajadores(), Number(deslizador.max)));
+        sincronizar();
         calcular(true);
       });
     });
@@ -165,7 +265,86 @@
     calcular(false);
   }
 
-  // Recorrido de UKAN: pestañas con flechas del teclado
+  // PHVA: el anillo se completa al bajar. Cada etapa del servicio llena su tramo.
+  var rCiclo = document.getElementById('anillo-ciclo');
+  if (rCiclo) {
+    var itemsCiclo = estandaresDe(60);
+    var svgCiclo = pintar(rCiclo, itemsCiclo, {});
+    var centroCiclo = rCiclo.querySelector('.centro');
+    var ORDEN = ['P', 'H', 'V', 'A'];
+    function llenarHasta(k) {
+      var hasta = ORDEN.indexOf(k);
+      svgCiclo.querySelectorAll('.tramo').forEach(function (t) {
+        var i = ORDEN.indexOf(t.getAttribute('data-k'));
+        t.querySelectorAll('.m').forEach(function (m) {
+          m.classList.toggle('m-ok', i <= hasta);
+        });
+        t.classList.toggle('off', i > hasta);
+      });
+      var hechos = itemsCiclo.filter(function (i) { return ORDEN.indexOf(i.k) <= hasta; }).length;
+      centroCiclo.innerHTML = '<b>' + hechos + '</b><span>de 60 · ' + nombreCiclo(k) + '</span>';
+    }
+    var etapas = document.querySelectorAll('.etapa[data-k]');
+    if ('IntersectionObserver' in window) {
+      var vigia = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) { if (en.isIntersecting) llenarHasta(en.target.getAttribute('data-k')); });
+      }, { rootMargin: '-40% 0px -45% 0px' });
+      etapas.forEach(function (e) { vigia.observe(e); });
+    } else {
+      llenarHasta('A');
+    }
+  }
+
+  // Recorrido de UKAN, con una empresa de ejemplo de 21 estándares (datos ficticios).
+  var ESTADO_EJEMPLO = { '1.1.6': 'venc', '3.1.4': 'venc', '2.4.1': 'pend', '4.2.6': 'pend', '5.1.2': 'pend', '6.1.3': 'pend' };
+  var rInicio = document.getElementById('anillo-inicio');
+  if (rInicio) {
+    var itemsInicio = estandaresDe(21).map(function (i) { i.s = ESTADO_EJEMPLO[i.c] || 'ok'; return i; });
+    pintar(rInicio, itemsInicio, {});
+  }
+  // Panel de MASEGTRA: solo cifras de cada cliente. Conteos por ciclo: [al día, pendientes, vencidos].
+  document.querySelectorAll('[data-avance]').forEach(function (fila) {
+    var datos = JSON.parse(fila.getAttribute('data-avance'));
+    var ok = 0, pend = 0, venc = 0;
+    Object.keys(datos).forEach(function (k) { ok += datos[k][0]; pend += datos[k][1]; venc += datos[k][2]; });
+    var total = ok + pend + venc;
+    var items = [];
+    CICLOS.forEach(function (c) {
+      var d = datos[c[0]];
+      if (!d) return;
+      ['ok', 'pend', 'venc'].forEach(function (s, j) { for (var x = 0; x < d[j]; x++) items.push({ c: '', n: '', k: c[0], s: s }); });
+    });
+    var caja = fila.querySelector('.chico');
+    if (caja) caja.innerHTML = anillo(items, {});
+    var pista = fila.querySelector('.pista');
+    if (pista) {
+      [['ok', ok], ['pend', pend], ['venc', venc]].forEach(function (p) {
+        var i = document.createElement('i');
+        i.className = p[0];
+        i.style.width = (100 * p[1] / total).toFixed(1) + '%';
+        pista.appendChild(i);
+      });
+    }
+  });
+  // El momento de UKAN: al aprobar, el estándar pasa a al día.
+  var aprobar = document.getElementById('aprobar-ejemplo');
+  if (aprobar) {
+    aprobar.addEventListener('click', function () {
+      var paso3 = document.getElementById('paso-aprobacion'), paso4 = document.getElementById('paso-vigente');
+      paso3.className = 'hecho'; paso3.querySelector('i').textContent = '✓';
+      paso4.className = 'hecho'; paso4.querySelector('i').textContent = '✓';
+      document.getElementById('estado-expediente').innerHTML = SENAL.ok + 'Al día';
+      document.getElementById('historia-nueva').hidden = false;
+      aprobar.disabled = true;
+      aprobar.textContent = 'Versión 3 aprobada';
+      if (rInicio) {
+        var m = rInicio.querySelector('.tramo[data-k="P"] .m-pend');
+        if (m) { m.classList.remove('m-pend'); m.classList.add('m-ok'); }
+      }
+    });
+  }
+
+  // Pestañas del recorrido, con flechas del teclado
   var pestanas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function abrirPestana(p, enfocar) {
     pestanas.forEach(function (otra) {
@@ -176,10 +355,6 @@
       var texto = document.getElementById(otra.getAttribute('data-texto'));
       if (vista) vista.hidden = !activa;
       if (texto) texto.hidden = !activa;
-    });
-    var clave = p.getAttribute('aria-controls').replace('vista-', '');
-    document.querySelectorAll('[data-menu]').forEach(function (li) {
-      li.classList.toggle('actual', li.getAttribute('data-menu') === clave);
     });
     if (enfocar) p.focus();
   }
@@ -195,16 +370,8 @@
     });
   });
 
-  // Aparecer al desplazarse y sección actual en el menú
+  // Sección actual en el menú
   if ('IntersectionObserver' in window) {
-    if (!menosMovimiento) {
-      var vistos = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('visto'); vistos.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.revelar').forEach(function (el) { vistos.observe(el); });
-    }
     var enlaces = document.querySelectorAll('.nav .enlaces a');
     var secciones = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
@@ -216,7 +383,5 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (s) { secciones.observe(s); });
-  } else {
-    document.querySelectorAll('.revelar').forEach(function (el) { el.classList.add('visto'); });
   }
 })();
