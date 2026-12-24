@@ -295,3 +295,5 @@ input[type="range"]{width:100%;margin-top:16px;accent-color:var(--azul)}
   .etapa:first-child{border-top:0}
 }
 @media (max-width:559px){.pestanas button{flex:1 1 100%}}
+.sub .senal{display:inline;font-size:inherit}
+.sub .senal svg{display:inline;width:18px;height:18px;vertical-align:-3px;margin-right:6px}
