@@ -242,7 +242,7 @@
       CICLOS.forEach(function (c) {
         var del = items.filter(function (i) { return i.k === c[0]; });
         if (!del.length) return;
-        html += '<h4>' + c[1] + ' · ' + del.length + '</h4><ul>' + del.map(function (i) {
+        html += '<h3>' + c[1] + ' · ' + del.length + '</h3><ul>' + del.map(function (i) {
           return '<li><b>' + esc(i.c) + '</b><span>' + esc(i.n) + '</span></li>';
         }).join('') + '</ul>';
       });
@@ -360,6 +360,12 @@
     if (cuenta && p.getAttribute('data-cuenta')) cuenta.textContent = p.getAttribute('data-cuenta');
     if (enfocar) p.focus();
   }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-abre]'), function (b) {
+    b.addEventListener('click', function () {
+      var p = document.getElementById(b.getAttribute('data-abre'));
+      if (p) abrirPestana(p, true);
+    });
+  });
   pestanas.forEach(function (p, i) {
     p.addEventListener('click', function () { abrirPestana(p, false); });
     p.addEventListener('keydown', function (e) {
