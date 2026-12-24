@@ -21,10 +21,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fuentes/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sitio.css">
+<script src="js/sitio.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,308 +41,6 @@
   "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "UKAN", "applicationCategory": "BusinessApplication"}}
 }
 </script>
-<style>
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/montserrat-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/montserrat-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/montserrat-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/montserrat-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/source-sans-3-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/source-sans-3-latin-600-normal.woff2) format('woff2')}
-:root{
-  --noche:#1B395F; --noche-2:#24497A; --noche-3:#13294A; --sst:#F47A1F; --sst-texto:#B4510C; --sst-claro:#F9A766;
-  --ma:#0A8D6B; --ma-texto:#08765A;
-  --fondo:#F6F8F7; --blanco:#FFFFFF; --linea:#DDE3E7; --texto:#1E2B36; --suave:#4A5A68;
-  --rojo:#C0392B;
-  --radio:14px; --ancho:1160px; --alto-encabezado:72px;
-  --sombra:0 1px 2px rgba(18,38,58,.06),0 8px 24px rgba(18,38,58,.06);
-  --sombra-alta:0 2px 4px rgba(18,38,58,.08),0 18px 40px rgba(18,38,58,.12);
-  --titulos:'Montserrat',system-ui,sans-serif; --cuerpo:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--blanco);color:var(--texto);font-family:var(--cuerpo);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img,svg{display:block}
-picture{display:contents}
-a{color:var(--sst-texto);text-underline-offset:3px}
-a:hover{color:var(--noche)}
-h1,h2,h3{font-family:var(--titulos);color:var(--noche);line-height:1.15;margin:0;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-.contenedor{max-width:var(--ancho);margin:0 auto;padding:0 24px}
-.saltar{position:absolute;left:-999px;top:8px;background:var(--noche);color:#fff;padding:10px 16px;border-radius:8px;z-index:30}
-.saltar:focus{left:16px;color:#fff}
-:focus-visible{outline:3px solid var(--sst);outline-offset:3px;border-radius:4px}
-
-/* Encabezado */
-.encabezado{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
-.encabezado .contenedor{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--alto-encabezado)}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca .nombre{font-family:var(--titulos);font-weight:800;letter-spacing:.04em;color:var(--noche);font-size:20px;line-height:1}
-.marca .sub{font-family:var(--titulos);font-weight:600;letter-spacing:.1em;color:var(--suave);font-size:10px;margin-top:5px;display:block}
-.marca img{display:block;height:28px;width:auto}
-.nav{display:flex;align-items:center;gap:26px}
-.nav a{font-family:var(--titulos);font-weight:600;font-size:15px;color:var(--texto);text-decoration:none;white-space:nowrap}
-.nav a:hover{color:var(--sst-texto)}
-.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--titulos);font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
-.boton:hover{transform:translateY(-1px)}
-.boton:active{transform:none}
-.boton-primario{background:var(--noche);color:#fff;box-shadow:0 6px 16px rgba(27,57,95,.22)}
-.boton-primario:hover{background:var(--noche-2);color:#fff}
-.boton-naranja{background:var(--sst-texto);color:#fff;box-shadow:0 6px 16px rgba(180,81,12,.25)}
-.boton-naranja:hover{background:#9A440A;color:#fff}
-.boton-claro{background:#fff;color:var(--noche)}
-.boton-claro:hover{background:var(--fondo);color:var(--noche)}
-.boton-borde{border-color:var(--noche);color:var(--noche);background:transparent}
-.boton-borde:hover{background:var(--noche);color:#fff}
-.nav .boton{color:#fff;padding:0 18px;min-height:44px}
-.boton svg{flex:none}
-
-/* Portada */
-.portada{background:radial-gradient(1200px 500px at 85% -10%,rgba(244,122,31,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(10,141,107,.08),transparent 60%),var(--fondo);overflow:hidden}
-.portada .contenedor{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:96px}
-.antetitulo{font-family:var(--titulos);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ma-texto);margin-bottom:18px}
-.portada h1{font-size:clamp(34px,4.8vw,56px);font-weight:800;letter-spacing:-.01em}
-.portada h1 em{font-style:normal;color:var(--sst-texto)}
-.portada .entrada{font-size:20px;color:var(--suave);margin-top:24px;max-width:34em}
-.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.sello{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:36px;color:var(--suave);font-size:15px;list-style:none;padding:0}
-.sello li{display:flex;align-items:center;gap:8px}
-.sello svg{flex:none}
-
-/* Tarjeta de autoevaluación (portada) */
-.autoeval{justify-self:center;width:min(440px,100%);background:#fff;border:1px solid var(--linea);border-radius:20px;padding:24px;box-shadow:var(--sombra-alta);margin:0;position:relative}
-.autoeval-cabeza{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.autoeval-cabeza b{display:block;font-family:var(--titulos);font-size:16px;color:var(--noche)}
-.autoeval-cabeza span{font-size:13px;color:var(--suave)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.autoeval-cabeza .chip-verde{background:#E7F3E8;color:#256B2A}
-.anillo-fila{display:flex;align-items:center;gap:20px;margin:20px 0 18px}
-.anillo{--valor:86;flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ma) calc(var(--valor)*1%),#E7EDF0 0)}
-.anillo::after{content:"";grid-area:1/1;width:84px;height:84px;border-radius:50%;background:#fff}
-.anillo b{grid-area:1/1;z-index:1;font-family:var(--titulos);font-size:26px;color:var(--noche)}
-.anillo-texto b{display:block;font-family:var(--titulos);color:var(--noche);font-size:17px}
-.anillo-texto span{display:block;font-size:14px;color:var(--suave);line-height:1.45;margin-top:4px}
-.phva{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--linea);display:grid;gap:12px}
-.phva li{display:grid;grid-template-columns:74px 1fr 40px;align-items:center;gap:12px;font-size:14px}
-.phva .etapa{font-family:var(--titulos);font-weight:700;color:var(--noche);font-size:13px}
-.phva .barra{height:8px;border-radius:999px;background:#E7EDF0;overflow:hidden}
-.phva .barra i{display:block;height:100%;width:var(--v);border-radius:inherit;background:var(--noche);transform-origin:left;animation:llenar 1.1s cubic-bezier(.2,.7,.2,1) both .2s}
-.phva li:nth-child(2) .barra i{background:var(--sst);animation-delay:.3s}
-.phva li:nth-child(3) .barra i{background:#E0A526;animation-delay:.4s}
-.phva li:nth-child(4) .barra i{background:var(--ma);animation-delay:.5s}
-.phva .pct{text-align:right;color:var(--suave);font-variant-numeric:tabular-nums}
-.autoeval figcaption{font-size:12.5px;color:var(--suave);margin-top:16px;text-align:center}
-@keyframes llenar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-/* Secciones */
-section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
-.seccion{padding:96px 0}
-.seccion-oscura{background:var(--noche);color:#E4ECF2}
-.seccion-oscura h2,.seccion-oscura h3{color:#fff}
-.seccion-gris{background:var(--fondo)}
-.cabeza{max-width:740px;margin-bottom:48px}
-.cabeza h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
-.cabeza p{margin-top:16px;color:var(--suave);font-size:19px}
-.seccion-oscura .cabeza p{color:#B8C7D3}
-.seccion-oscura .antetitulo{color:var(--sst-claro)}
-
-/* Tarjetas comunes */
-.tarjeta{border-radius:var(--radio);background:#fff;border:1px solid var(--linea);transition:transform .25s,box-shadow .25s,border-color .25s}
-.tarjeta:hover{transform:translateY(-3px);box-shadow:var(--sombra);border-color:#CBD5DC}
-
-/* Problema */
-.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.dolor{padding:28px}
-.dolor h3{font-size:19px;margin:16px 0 8px}
-.dolor p{color:var(--suave);font-size:17px}
-.icono{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FDEEE3;color:var(--sst-texto)}
-.icono.verde{background:#E7F3E8;color:var(--ma-texto)}
-.icono.azul{background:#E6EDF5;color:var(--noche)}
-
-/* Res. 0312 */
-.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.nivel{padding:28px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.nivel::after{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--ma)}
-.nivel:nth-child(2)::after{background:var(--sst)}
-.nivel:nth-child(3)::after{background:var(--noche)}
-.nivel .cifra{font-family:var(--titulos);font-weight:800;font-size:56px;line-height:1;color:var(--noche);letter-spacing:-.02em}
-.nivel .cifra small{font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--suave);margin-left:8px}
-.nivel h3{font-size:18px}
-.nivel p{color:var(--suave);font-size:16.5px}
-.nota-norma{margin-top:20px;color:var(--suave);font-size:15.5px;max-width:60em}
-.incluye{margin-top:40px;padding:28px 32px;border-radius:var(--radio);background:#fff;border:1px solid var(--linea)}
-.incluye h3{font-size:18px;margin-bottom:16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--fondo);border:1px solid var(--linea);font-size:15.5px;color:var(--texto)}
-.chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ma)}
-.para-quien{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--suave);font-size:16px}
-.para-quien strong{color:var(--noche);font-family:var(--titulos);font-size:15px}
-
-/* Servicios */
-.servicios{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.servicio{padding:32px;display:flex;flex-direction:column;gap:12px}
-.servicio .num{font-family:var(--titulos);font-weight:800;font-size:14px;letter-spacing:.12em;color:var(--sst-texto)}
-.servicio h3{font-size:22px}
-.servicio p{color:var(--suave);font-size:17px}
-.servicio ul{margin:4px 0 0;padding-left:20px;color:var(--texto);font-size:16px}
-.servicio li{margin:4px 0}
-
-/* Plataforma */
-.plataforma{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.ukan-marca{display:inline-flex;align-items:center;background:#fff;border-radius:16px;padding:14px 20px;margin-bottom:20px}
-.ukan-marca img{display:block;height:44px;width:auto}
-.ukan-marca + .etiqueta{display:flex;width:max-content;max-width:100%}
-.etiqueta{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(249,167,102,.16);color:var(--sst-claro);font-family:var(--titulos);font-weight:700;font-size:13px;letter-spacing:.06em}
-.etiqueta::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sst-claro);animation:latido 2.4s ease-in-out infinite}
-@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(249,167,102,.55)}50%{box-shadow:0 0 0 6px rgba(249,167,102,0)}}
-.plataforma h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-top:18px}
-.plataforma .entrada{margin-top:16px;color:#B8C7D3;font-size:19px}
-.lista-check{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.lista-check li{display:flex;gap:12px;align-items:flex-start;color:#E4ECF2}
-.lista-check svg{flex:none;margin-top:4px}
-.nota-hibrida{margin-top:28px;padding:18px 20px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#D6E1EA;font-size:16px}
-.nota-hibrida strong{color:#fff}
-
-.tablero{background:#fff;border-radius:18px;padding:22px;color:var(--texto);box-shadow:0 30px 60px rgba(0,0,0,.28);margin:0}
-.tablero-cabeza{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
-.tablero-cabeza b{font-family:var(--titulos);font-size:15px;color:var(--noche)}
-.tablero-cabeza span{font-size:13px;color:var(--suave)}
-.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.resumen div{border-radius:10px;padding:12px;background:var(--fondo)}
-.resumen b{display:block;font-family:var(--titulos);font-size:24px;color:var(--noche)}
-.resumen span{font-size:13px;color:var(--suave);line-height:1.35;display:block}
-.fila{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--linea)}
-.fila:first-of-type{border-top:0}
-.luz{width:14px;height:14px;border-radius:50%}
-.luz.v{background:var(--ma)} .luz.a{background:#E0A526} .luz.r{background:var(--rojo)}
-.fila .p{font-weight:600;font-size:15px;color:var(--noche)}
-.fila .d{font-size:13px;color:var(--suave)}
-.estado{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.estado.v{background:#E7F3E8;color:#256B2A} .estado.a{background:#FBF0DA;color:#8A5A12} .estado.r{background:#F9E3E0;color:#9B2C20}
-.pie-tablero{font-size:12.5px;color:var(--suave);margin-top:12px;text-align:center}
-.pilotos{margin-top:56px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:var(--radio);background:var(--noche-2);border:1px solid rgba(255,255,255,.1)}
-.pilotos h3{font-size:22px}
-.pilotos p{color:#B8C7D3;margin-top:6px;font-size:17px;max-width:40em}
-
-/* Pasos */
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:paso;list-style:none;padding:0;margin:0}
-.paso{position:relative;padding-top:64px}
-.paso::before{counter-increment:paso;content:counter(paso);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--noche);color:#fff;font-family:var(--titulos);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
-.paso::after{content:"";position:absolute;top:21px;left:56px;right:-12px;height:2px;background:linear-gradient(90deg,var(--sst),var(--linea))}
-.paso:last-child::after{display:none}
-.paso h3{font-size:19px;margin-bottom:8px}
-.paso p{color:var(--suave);font-size:17px}
-
-/* Equipo */
-.equipo{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.persona{display:flex;gap:22px;padding:32px}
-.iniciales{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--titulos);font-weight:800;font-size:24px;color:#fff;background:var(--sst-texto)}
-.iniciales.b{background:var(--noche)}
-.persona h3{font-size:21px}
-.persona .rol{font-family:var(--titulos);font-weight:600;font-size:14px;color:var(--ma-texto);margin:4px 0 12px}
-.persona p{color:var(--suave);font-size:17px}
-
-/* Preguntas frecuentes */
-.preguntas{display:grid;gap:12px;max-width:860px}
-.preguntas details{border:1px solid var(--linea);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
-.preguntas details[open]{border-color:#C6D1D9;box-shadow:var(--sombra)}
-.preguntas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-family:var(--titulos);font-weight:700;font-size:17px;color:var(--noche);border-radius:12px}
-.preguntas summary::-webkit-details-marker{display:none}
-.preguntas summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-right:2.5px solid var(--sst-texto);border-bottom:2.5px solid var(--sst-texto);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
-.preguntas details[open] summary::after{transform:translateY(3px) rotate(225deg)}
-.preguntas summary:hover{color:var(--sst-texto)}
-.preguntas details p{padding:0 22px 20px;color:var(--suave);font-size:17px}
-
-/* Contacto */
-.contacto{background:linear-gradient(135deg,var(--noche) 0%,var(--noche-3) 100%);color:#E4ECF2;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;position:relative;overflow:hidden}
-.contacto::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(244,122,31,.28),transparent 70%)}
-.contacto > *{position:relative;z-index:1}
-.contacto h2{color:#fff;font-size:clamp(28px,3.4vw,40px);font-weight:800}
-.contacto p{color:#B8C7D3;margin-top:14px;font-size:19px}
-.contacto .pistas{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.contacto .pistas li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14.5px;color:#E4ECF2}
-.contacto .datos{display:grid;gap:14px;justify-items:start}
-.contacto .correo{color:#fff;font-weight:600;font-size:18px;word-break:break-all}
-.contacto .correo:hover{color:var(--sst-claro)}
-.contacto .lugar{color:#B8C7D3;font-size:16px}
-.seccion-contacto{padding-top:0}
-
-/* Pie */
-.pie{padding:48px 0 40px;border-top:1px solid var(--linea)}
-.pie .contenedor{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:32px;align-items:start}
-.pie small{display:block;color:var(--suave);font-size:14px;line-height:1.6;margin-top:12px}
-.pie .marca img{height:24px}
-.pie .marca .nombre{font-size:17px}
-.pie-nav{display:grid;gap:8px;font-size:15px}
-.pie-nav a{color:var(--texto);text-decoration:none}
-.pie-nav a:hover{color:var(--sst-texto);text-decoration:underline}
-.pie .datos-personales{color:var(--suave);font-size:14px}
-
-/* Movimiento al desplazarse: solo si el navegador lo soporta y la persona no pidió menos movimiento */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .revelar{animation:aparecer linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-    @keyframes aparecer{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  }
-  @supports (animation-timeline:scroll()){
-    .encabezado{animation:sombra-encabezado linear both;animation-timeline:scroll();animation-range:0 120px}
-    @keyframes sombra-encabezado{to{box-shadow:0 6px 20px rgba(18,38,58,.10)}}
-  }
-}
-
-/* Celular y tableta */
-@media (min-width:981px){.nav .enlaces{display:flex;gap:26px}}
-@media (max-width:1080px){
-  .marca .sub{display:none}
-  .nav,.nav .enlaces{gap:20px}
-}
-@media (max-width:980px){
-  .encabezado .contenedor{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:4px}
-  .marca{height:44px}
-  .nav{display:contents}
-  .nav .enlaces{order:3;flex-basis:100%;display:flex;gap:22px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .nav .enlaces::-webkit-scrollbar{display:none}
-  .nav .enlaces a{font-size:14.5px;padding:6px 0}
-  section{scroll-margin-top:116px}
-  .portada .contenedor,.plataforma,.contacto{grid-template-columns:1fr}
-  .autoeval{justify-self:stretch;width:auto;max-width:520px}
-  .tres,.niveles{grid-template-columns:1fr}
-  .pasos{grid-template-columns:repeat(2,1fr);row-gap:40px}
-  .paso:nth-child(2)::after{display:none}
-  .pie .contenedor{grid-template-columns:1fr 1fr}
-  .pie .datos-personales{grid-column:1/-1}
-}
-@media (max-width:720px){
-  body{font-size:17px}
-  .contenedor{padding:0 16px}
-  .seccion{padding:72px 0}
-  .portada .contenedor{padding-top:40px;padding-bottom:64px;gap:36px}
-  .portada .entrada{font-size:18px}
-  .acciones .boton{flex:1 1 100%}
-  .servicios,.equipo{grid-template-columns:1fr}
-  .pasos{grid-template-columns:1fr}
-  .paso::after{display:none}
-  .persona{flex-direction:column;padding:24px}
-  .servicio,.dolor,.nivel{padding:24px}
-  .incluye{padding:22px}
-  .contacto{padding:32px 24px;border-radius:18px}
-  .pilotos{padding:24px}
-  .nav .boton{padding:0 14px;font-size:14px;min-height:40px}
-  .resumen b{font-size:20px}
-  .anillo{width:96px;height:96px}
-  .anillo::after{width:72px;height:72px}
-  .anillo b{font-size:22px}
-  .pie .contenedor{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-@media print{
-  .encabezado,.saltar,.acciones,.pilotos .boton{display:none}
-  .seccion-oscura,.contacto{background:#fff;color:#000}
-  .seccion-oscura h2,.seccion-oscura h3,.contacto h2{color:#000}
-}
-</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -349,19 +49,31 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
   <div class="contenedor">
     <a class="marca" href="#inicio" aria-label="MASEGTRA, inicio">
       <picture><source srcset="img/masegtra-simbolo.webp" type="image/webp"><img src="img/masegtra-simbolo.png" width="64" height="28" alt=""></picture>
-      <span><span class="nombre">MASEGTRA</span><span class="sub">SEGURIDAD Y SALUD EN EL TRABAJO + MEDIO AMBIENTE</span></span>
+      <span class="nombre">MASEGTRA</span>
     </a>
     <nav class="nav" aria-label="Secciones">
       <div class="enlaces">
-        <a href="#resolucion-0312">Res. 0312</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#plataforma">UKAN</a>
+        <a href="#que-le-aplica">¿Qué le aplica?</a>
+        <a href="#ukan">UKAN</a>
         <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#servicios">Servicios</a>
         <a href="#equipo">Equipo</a>
         <a href="#preguntas">Preguntas</a>
       </div>
-      <a class="boton boton-primario" href="#contacto">Contáctenos</a>
+      <a class="boton boton-primario" href="#contacto">Hablemos</a>
+      <button class="boton boton-borde menu-boton" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu-celular">Menú</button>
     </nav>
+  </div>
+  <div class="menu-celular" id="menu-celular" hidden>
+    <ul>
+      <li><a href="#que-le-aplica">¿Qué le aplica?</a></li>
+      <li><a href="#ukan">UKAN</a></li>
+      <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
   </div>
 </header>
 
@@ -372,218 +84,329 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
     <div>
       <p class="antetitulo">Consultoría SST-MA · Plataforma UKAN</p>
       <h1 id="titulo-portada">Su Sistema de Gestión SST en regla con la Res. 0312, <em>mes a mes.</em></h1>
-      <p class="entrada">Acompañamos a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo (SST) y Medio Ambiente (MA). Configuramos los estándares mínimos que le aplican según su tamaño y clase de riesgo, controlamos su cumplimiento y dejamos los informes listos para auditorías, directivos o entidades contratantes.</p>
+      <p class="entrada">Acompañamos a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo y Medio Ambiente. Con UKAN, cada estándar que le aplica tiene su soporte, su responsable y su fecha.</p>
       <div class="acciones">
-        <a class="boton boton-naranja" href="mailto:contacto@masegtra.com?subject=Quiero%20conversar%20sobre%20el%20SG-SST%20de%20mi%20empresa&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Agendar una conversación</a>
-        <a class="boton boton-borde" href="#resolucion-0312">¿Qué estándares me aplican?</a>
+        <a class="boton boton-primario" href="#que-le-aplica">Ver qué le aplica</a>
+        <a class="boton boton-borde" href="mailto:contacto@masegtra.com?subject=Quiero%20conversar%20sobre%20el%20SG-SST%20de%20mi%20empresa&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Agendar una conversación</a>
       </div>
-      <ul class="sello">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08765A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Los 7, 21 o 60 estándares que le aplican</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08765A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ciclo PHVA con responsables y plazos</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08765A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sus documentos se quedan en su nube</li>
+      <ul class="hechos">
+        <li><b>7, 21 o 60</b>estándares, según su empresa</li>
+        <li><b>4 etapas</b>Planear, Hacer, Verificar, Actuar</li>
+        <li><b>Su nube</b>los documentos no salen de ella</li>
       </ul>
     </div>
-    <figure class="autoeval" aria-label="Vista ilustrativa de una autoevaluación de la Res. 0312, con datos ficticios">
-      <div class="autoeval-cabeza">
-        <div><b>Autoevaluación Res. 0312</b><span>Empresa de ejemplo · 21 estándares</span></div>
-        <span class="chip chip-verde">Aceptable</span>
+
+    <div class="ciclo" role="group" aria-labelledby="titulo-ciclo">
+      <h2 class="oculto" id="titulo-ciclo">El ciclo PHVA en la Resolución 0312</h2>
+      <div class="anillo">
+        <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <g transform="rotate(-90 120 120)">
+            <circle class="base" cx="120" cy="120" r="96"/>
+            <circle class="tramo" data-etapa="P" cx="120" cy="120" r="96" stroke-dasharray="146.8 456.39" stroke-dashoffset="0"/>
+            <circle class="tramo" data-etapa="H" cx="120" cy="120" r="96" stroke-dasharray="357.91 245.28" stroke-dashoffset="-150.8"/>
+            <circle class="tramo" data-etapa="V" cx="120" cy="120" r="96" stroke-dasharray="26.16 577.03" stroke-dashoffset="-512.71"/>
+            <circle class="tramo" data-etapa="A" cx="120" cy="120" r="96" stroke-dasharray="56.32 546.87" stroke-dashoffset="-542.87"/>
+          </g>
+        </svg>
+        <div class="centro" aria-live="polite"><b>PHVA</b><span>Res. 0312</span></div>
       </div>
-      <div class="anillo-fila">
-        <div class="anillo" style="--valor:86" aria-hidden="true"><b>86%</b></div>
-        <div class="anillo-texto"><b>18 de 21 estándares cumplidos</b><span>3 con plan de mejoramiento, responsable y fecha.</span></div>
+      <div>
+        <ul class="etapas" aria-label="Etapas del ciclo">
+          <li><button type="button" data-elegir-etapa="P" aria-pressed="false"><span class="punto punto-P"></span>Planear<span class="peso">25 %</span></button></li>
+          <li><button type="button" data-elegir-etapa="H" aria-pressed="false"><span class="punto punto-H"></span>Hacer<span class="peso">60 %</span></button></li>
+          <li><button type="button" data-elegir-etapa="V" aria-pressed="false"><span class="punto punto-V"></span>Verificar<span class="peso">5 %</span></button></li>
+          <li><button type="button" data-elegir-etapa="A" aria-pressed="false"><span class="punto punto-A"></span>Actuar<span class="peso">10 %</span></button></li>
+        </ul>
       </div>
-      <ul class="phva" aria-label="Avance por etapa del ciclo PHVA">
-        <li><span class="etapa">Planear</span><span class="barra" aria-hidden="true"><i style="--v:92%"></i></span><span class="pct">92%</span></li>
-        <li><span class="etapa">Hacer</span><span class="barra" aria-hidden="true"><i style="--v:81%"></i></span><span class="pct">81%</span></li>
-        <li><span class="etapa">Verificar</span><span class="barra" aria-hidden="true"><i style="--v:75%"></i></span><span class="pct">75%</span></li>
-        <li><span class="etapa">Actuar</span><span class="barra" aria-hidden="true"><i style="--v:100%"></i></span><span class="pct">100%</span></li>
-      </ul>
-      <figcaption>Vista ilustrativa con datos ficticios.</figcaption>
-    </figure>
+      <p class="detalle-etapa" id="detalle-etapa" aria-live="polite"><b>Elija una etapa</b>Así se reparte el puntaje de los estándares mínimos.</p>
+      <p class="fuente">Peso de cada etapa en la calificación de los 60 estándares (Res. 0312 de 2019, tabla de valores).</p>
+    </div>
   </div>
 </section>
 
 <section class="seccion" aria-labelledby="titulo-problema">
   <div class="contenedor">
-    <div class="cabeza">
+    <div class="cabeza revelar">
       <p class="antetitulo">Lo que resolvemos</p>
       <h2 id="titulo-problema">El cumplimiento SST-MA no debería ser una carrera contra el reloj</h2>
-      <p>En organizaciones con varias áreas, sedes o contratistas, la información del SG-SST se dispersa y los faltantes aparecen cuando ya es tarde.</p>
+      <p>Con varias áreas, sedes o contratistas, la información del SG-SST se dispersa y los faltantes aparecen cuando ya es tarde.</p>
     </div>
-    <div class="tres">
-      <article class="dolor tarjeta revelar">
-        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7V5a2 2 0 0 1 2-2h4l2 2"/></svg></div>
+    <div class="dolores">
+      <article class="dolor revelar">
+        <span class="num">01</span>
         <h3>Información dispersa</h3>
         <p>Soportes repartidos entre correos, carpetas y memorias, sin una estructura común entre áreas y sedes.</p>
       </article>
-      <article class="dolor tarjeta revelar">
-        <div class="icono azul"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11l2 2 3.5-3.5"/></svg></div>
-        <h3>Estándares sin evidencia al día</h3>
-        <p>Actas del COPASST, capacitaciones, exámenes médicos y aportes del personal que nadie revisa hasta la auditoría.</p>
-      </article>
-      <article class="dolor tarjeta revelar">
-        <div class="icono verde"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg></div>
-        <h3>Hallazgos que se pudieron evitar</h3>
-        <p>Observaciones de auditores, la ARL, clientes o entidades contratantes por faltantes que se veían venir semanas antes.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="seccion seccion-gris" id="resolucion-0312" aria-labelledby="titulo-0312">
-  <div class="contenedor">
-    <div class="cabeza">
-      <p class="antetitulo">Resolución 0312 de 2019</p>
-      <h2 id="titulo-0312">Los estándares mínimos que le aplican, según su tamaño y riesgo</h2>
-      <p>La Res. 0312 define los estándares mínimos del Sistema de Gestión de Seguridad y Salud en el Trabajo. Configuramos su empresa con los que le corresponden y hacemos seguimiento a cada uno, con su evidencia.</p>
-    </div>
-    <div class="niveles">
-      <article class="nivel tarjeta revelar">
-        <p class="cifra">7<small>estándares</small></p>
-        <h3>Hasta 10 trabajadores</h3>
-        <p>Empresas con 10 o menos trabajadores, clasificadas en riesgo I, II o III.</p>
-      </article>
-      <article class="nivel tarjeta revelar">
-        <p class="cifra">21<small>estándares</small></p>
-        <h3>De 11 a 50 trabajadores</h3>
-        <p>Empresas con 11 a 50 trabajadores, clasificadas en riesgo I, II o III.</p>
-      </article>
-      <article class="nivel tarjeta revelar">
-        <p class="cifra">60<small>estándares</small></p>
-        <h3>Más de 50, o riesgo IV y V</h3>
-        <p>Empresas con más de 50 trabajadores, o de cualquier tamaño con riesgo IV o V.</p>
-      </article>
-    </div>
-    <p class="nota-norma">Las unidades de producción agropecuaria con 10 o menos trabajadores tienen sus propios estándares. En la conversación inicial confirmamos cuáles aplican a la suya.</p>
-    <div class="incluye revelar">
-      <h3>Lo que dejamos funcionando en su empresa</h3>
-      <ul class="chips">
-        <li>Autoevaluación y plan de mejoramiento</li>
-        <li>Plan anual de trabajo</li>
-        <li>COPASST o Vigía SST</li>
-        <li>Comité de Convivencia Laboral</li>
-        <li>Matriz de peligros y riesgos</li>
-        <li>Áreas, cargos y personal</li>
-        <li>Evidencias organizadas en PHVA</li>
-      </ul>
-      <p class="para-quien"><strong>Para</strong> <span>empresas privadas</span> <span>entidades públicas</span> <span>equipos de control interno</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="seccion" id="servicios" aria-labelledby="titulo-servicios">
-  <div class="contenedor">
-    <div class="cabeza">
-      <p class="antetitulo">Servicios</p>
-      <h2 id="titulo-servicios">Consultoría SST-MA de principio a fin</h2>
-      <p>Trabajamos con la estructura de su organización y con el formato que le exige su cliente, su entidad contratante o su auditor.</p>
-    </div>
-    <div class="servicios">
-      <article class="servicio tarjeta revelar">
-        <span class="num">01</span>
-        <h3>Diagnóstico y organización documental</h3>
-        <p>Revisamos el estado de la información SST-MA de su organización y la dejamos ordenada en una estructura estándar, dentro de su propia nube.</p>
-        <ul>
-          <li>Inventario de soportes y faltantes</li>
-          <li>Estructura de carpetas por área, sede y periodo</li>
-        </ul>
-      </article>
-      <article class="servicio tarjeta revelar">
+      <article class="dolor revelar">
         <span class="num">02</span>
-        <h3>Sistema de Gestión SST</h3>
-        <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
-        <ul>
-          <li>Autoevaluación de estándares mínimos y plan de mejoramiento</li>
-          <li>Plan anual de trabajo, COPASST o Vigía y Comité de Convivencia</li>
-          <li>Matriz documental, personal y contratistas</li>
-        </ul>
+        <h3>Evidencia que nadie revisa</h3>
+        <p>Actas del COPASST, capacitaciones, exámenes médicos y aportes del personal que se miran solo antes de la auditoría.</p>
       </article>
-      <article class="servicio tarjeta revelar">
+      <article class="dolor revelar">
         <span class="num">03</span>
-        <h3>Gestión ambiental</h3>
-        <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
-        <ul>
-          <li>Control de evidencias ambientales</li>
-          <li>Seguimiento a observaciones</li>
-        </ul>
-      </article>
-      <article class="servicio tarjeta revelar">
-        <span class="num">04</span>
-        <h3>Auditoría interna e informes</h3>
-        <p>Revisión independiente antes de entregar y preparación del informe SST-MA consolidado para directivos, auditores o la entidad contratante.</p>
-        <ul>
-          <li>Lista de faltantes con responsable</li>
-          <li>Informe con estructura estándar</li>
-          <li>También por proyecto y contratista, si maneja obras</li>
-        </ul>
+        <h3>Hallazgos que se veían venir</h3>
+        <p>Observaciones de auditores, la ARL o los clientes por faltantes que se podían ver semanas antes.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="seccion seccion-oscura" id="plataforma" aria-labelledby="titulo-plataforma">
+<section class="seccion seccion-gris" id="que-le-aplica" aria-labelledby="titulo-aplica">
   <div class="contenedor">
-    <div class="plataforma">
-      <div>
-        <div class="ukan-marca"><picture><source srcset="img/ukan-logo.webp" type="image/webp"><img src="img/ukan-logo.png" width="150" height="44" alt="UKAN" loading="lazy" decoding="async"></picture></div>
-        <span class="etiqueta">UKAN · plataforma de MASEGTRA · en piloto</span>
-        <h2 id="titulo-plataforma">Un semáforo de su SG-SST, estándar por estándar</h2>
-        <p class="entrada">UKAN es nuestra plataforma de control SST-MA. Muestra qué está al día, qué falta y quién lo debe entregar, en cada área y sede de su empresa.</p>
-        <ul class="lista-check">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Configuración por tamaño, clase de riesgo, actividad económica y sedes.</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Autoevaluación de la Res. 0312 y plan de mejoramiento.</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Áreas, personal, COPASST o Vigía y matriz documental en un solo lugar.</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Evidencias en PHVA, con responsable, plazo y versión.</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9A766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Informe periódico en Word o PDF.</li>
-        </ul>
-        <p class="nota-hibrida"><strong>Sus documentos no salen de su Microsoft 365.</strong> La plataforma guarda estados, aprobaciones y referencias a los archivos, no copias.</p>
-      </div>
-      <figure class="tablero revelar" aria-label="Vista ilustrativa del tablero, con datos ficticios">
-        <div class="tablero-cabeza"><b>Tablero ejecutivo</b><span>Periodo de ejemplo</span></div>
-        <div class="resumen">
-          <div><b>18</b><span>Estándares al día</span></div>
-          <div><b>2</b><span>Con faltantes</span></div>
-          <div><b>1</b><span>En riesgo</span></div>
-        </div>
-        <div class="fila"><span class="luz v" aria-hidden="true"></span><div><div class="p">Sede principal · Bogotá</div><div class="d">Todo el personal con soportes</div></div><span class="estado v">Al día</span></div>
-        <div class="fila"><span class="luz a" aria-hidden="true"></span><div><div class="p">Sede Medellín</div><div class="d">4 evidencias por cargar</div></div><span class="estado a">Faltantes</span></div>
-        <div class="fila"><span class="luz r" aria-hidden="true"></span><div><div class="p">COPASST</div><div class="d">Acta del mes sin firmar</div></div><span class="estado r">En riesgo</span></div>
-        <figcaption class="pie-tablero">Vista ilustrativa con datos ficticios.</figcaption>
-      </figure>
+    <div class="cabeza revelar">
+      <p class="antetitulo">Resolución 0312 de 2019</p>
+      <h2 id="titulo-aplica">¿Qué le aplica a su empresa?</h2>
+      <p>Indique cuántos trabajadores tiene y su clase de riesgo más alta. Es la misma regla que usa UKAN. No pedimos ni guardamos ningún dato: el cálculo se hace en su navegador.</p>
     </div>
-    <div class="pilotos revelar">
-      <div>
-        <h3>Programa de pilotos fundadores</h3>
-        <p>Cupos limitados para organizaciones que quieran empezar con UKAN en el primer trimestre de 2027, con acompañamiento directo de nuestro equipo.</p>
+    <div class="calculo">
+      <form class="formulario revelar" action="#" aria-label="Datos de la empresa">
+        <div class="campo">
+          <label for="trabajadores">Trabajadores</label>
+          <p class="ayuda" id="ayuda-trabajadores">Empleados directos, incluidos los aprendices SENA en etapa práctica (Ley 2466 de 2025).</p>
+          <div class="numero">
+            <button type="button" data-paso="-1" aria-label="Uno menos">−</button>
+            <input id="trabajadores" type="number" inputmode="numeric" min="1" max="100000" step="1" value="25" aria-describedby="ayuda-trabajadores">
+            <button type="button" data-paso="1" aria-label="Uno más">+</button>
+          </div>
+          <input id="trabajadores-rango" type="range" min="1" max="120" step="1" value="25" aria-label="Trabajadores, de 1 a 120">
+        </div>
+        <div class="campo">
+          <fieldset>
+            <legend>Clase de riesgo más alta</legend>
+            <p class="ayuda">La que figura en su afiliación a la ARL. Si tiene varias, use la más alta.</p>
+            <div class="clases">
+              <label><input type="radio" name="clase" value="1" checked><span>I</span></label>
+              <label><input type="radio" name="clase" value="2"><span>II</span></label>
+              <label><input type="radio" name="clase" value="3"><span>III</span></label>
+              <label><input type="radio" name="clase" value="4"><span>IV</span></label>
+              <label><input type="radio" name="clase" value="5"><span>V</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="resultado revelar" aria-live="polite" aria-atomic="true">
+        <div class="resultado-cabeza">
+          <span class="cifra" id="cifra-estandares">21</span>
+          <p id="texto-lista"><b>estándares mínimos</b>De 11 a 50 trabajadores, riesgo I.</p>
+        </div>
+        <div class="listas" aria-hidden="true">
+          <span data-lista="7">7</span>
+          <span data-lista="21" class="esta">21</span>
+          <span data-lista="60">60</span>
+        </div>
+        <dl>
+          <div><dt>Norma</dt><dd id="norma-lista">Resolución 0312 de 2019, artículo 9.</dd></div>
+          <div><dt>Comité</dt><dd><span id="comite">COPASST, con 1 representante por la empresa y 1 por los trabajadores, cada uno con suplente.</span><small id="norma-comite">Resolución 2013 de 1986, artículos 1 y 2.</small></dd></div>
+          <div><dt>En UKAN</dt><dd>La empresa se configura con esa lista, y cada estándar queda con su soporte, su responsable y su fecha.</dd></div>
+        </dl>
       </div>
-      <a class="boton boton-claro" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20">Quiero ser piloto</a>
+    </div>
+    <p class="nota">Las unidades de producción agropecuaria con 10 o menos trabajadores tienen sus propios estándares. Esta guía no reemplaza la revisión de su caso: en la conversación inicial lo confirmamos.</p>
+  </div>
+</section>
+
+<section class="seccion ukan" id="ukan" aria-labelledby="titulo-ukan">
+  <div class="contenedor">
+    <div class="cabeza revelar">
+      <div class="ukan-cabeza">
+        <picture><source srcset="img/ukan-logo.webp" type="image/webp"><img src="img/ukan-logo.png" width="150" height="44" alt="UKAN" loading="lazy" decoding="async"></picture>
+        <span class="estado-piloto">En piloto</span>
+      </div>
+      <h2 id="titulo-ukan">Un recorrido por UKAN</h2>
+      <p>UKAN es la plataforma de MASEGTRA para el SG-SST de su empresa. Estas vistas usan el diseño de la plataforma con datos ficticios.</p>
+    </div>
+
+    <div class="pestanas" role="tablist" aria-label="Vistas de UKAN">
+      <button type="button" role="tab" id="pestana-inicio" aria-controls="vista-inicio" data-texto="texto-inicio" aria-selected="true" tabindex="0">Inicio del responsable SST</button>
+      <button type="button" role="tab" id="pestana-estandar" aria-controls="vista-estandar" data-texto="texto-estandar" aria-selected="false" tabindex="-1">Un estándar</button>
+      <button type="button" role="tab" id="pestana-autoevaluacion" aria-controls="vista-autoevaluacion" data-texto="texto-autoevaluacion" aria-selected="false" tabindex="-1">Autoevaluación</button>
+      <button type="button" role="tab" id="pestana-panel" aria-controls="vista-panel" data-texto="texto-panel" aria-selected="false" tabindex="-1">Panel de MASEGTRA</button>
+    </div>
+
+    <div class="recorrido">
+      <div class="explica">
+        <div id="texto-inicio">
+          <h3>Lo que hay que atender, primero</h3>
+          <p>El inicio abre con lo vencido y lo que vence pronto. Cada fila lleva a la pantalla donde se resuelve.</p>
+          <ul><li>Estados con palabra e icono, no solo color.</li><li>Avance por etapa del ciclo PHVA.</li><li>Lo hecho queda plegado.</li></ul>
+        </div>
+        <div id="texto-estandar" hidden>
+          <h3>Cada estándar, un expediente</h3>
+          <p>Qué pide la norma, quién responde, quién aprueba, el soporte en su nube y la historia de cada cambio.</p>
+          <ul><li>La norma citada en el mismo estándar.</li><li>Aprobación con nombre y fecha.</li><li>Los archivos se quedan en su Microsoft 365.</li></ul>
+        </div>
+        <div id="texto-autoevaluacion" hidden>
+          <h3>La autoevaluación, sin hojas de cálculo</h3>
+          <p>El puntaje sale de lo que está al día. Lo que falta pasa al plan de mejoramiento con responsable y fecha.</p>
+          <ul><li>Puntaje por etapa y total.</li><li>«Cumple X de N» en las listas de 7 y 21.</li><li>Plan de mejoramiento en el mismo lugar.</li></ul>
+        </div>
+        <div id="texto-panel" hidden>
+          <h3>MASEGTRA ve a todas sus empresas</h3>
+          <p>Nuestro equipo acompaña a cada empresa desde un panel propio, con su lista de estándares y su licencia.</p>
+          <ul><li>Ficha de cada empresa: tamaño, riesgo, sedes.</li><li>Avisos antes de que venza la licencia.</li><li>El panel no muestra los documentos de la empresa.</li></ul>
+        </div>
+      </div>
+
+      <figure class="app revelar" aria-label="Pantallas de UKAN con datos ficticios">
+        <div class="app-barra" aria-hidden="true"><i></i><i></i><i></i><span>UKAN</span><span class="ficticio">Datos ficticios</span></div>
+        <div class="app-cuerpo">
+          <div class="app-menu" aria-hidden="true">
+            <b>UKAN</b>
+            <ul><li class="actual">Inicio</li><li>Avisos</li></ul>
+            <small>Cumplimiento</small>
+            <ul><li>Estándares</li><li>Autoevaluación</li><li>Indicadores</li></ul>
+            <small>Empresa</small>
+            <ul><li>Ficha</li><li>Personal</li><li>Comités</li></ul>
+          </div>
+          <div class="app-main">
+
+            <div class="vista" id="vista-inicio" role="tabpanel" aria-labelledby="pestana-inicio" tabindex="0">
+              <h4>Buenos días, Ana</h4>
+              <p class="sub">Empresa de ejemplo S.A.S. · 21 estándares · riesgo II</p>
+              <div class="app-dos">
+                <div class="caja">
+                  <h5>Lo que hay que atender</h5>
+                  <div class="tarea"><span class="icono-etapa H">H</span><div><div class="t">Acta del COPASST de noviembre</div><div class="d">Venció el 5 de diciembre</div></div><span class="tono vencido">Vencido</span></div>
+                  <div class="tarea"><span class="icono-etapa H">H</span><div><div class="t">Exámenes de ingreso de 2 personas</div><div class="d">Vence en 6 días</div></div><span class="tono pendiente">Pendiente</span></div>
+                  <div class="tarea"><span class="icono-etapa V">V</span><div><div class="t">Indicadores del trimestre</div><div class="d">Listo para aprobar</div></div><span class="tono curso">Por aprobar</span></div>
+                  <div class="tarea"><span class="icono-etapa P">P</span><div><div class="t">Plan anual de trabajo 2027</div><div class="d">Aprobado por la gerencia</div></div><span class="tono ok">Hecho</span></div>
+                </div>
+                <div class="caja">
+                  <h5>Cómo va el ciclo</h5>
+                  <div class="barra-phva"><span>Planear</span><span class="pista"><i class="bg-P w92"></i></span><span>92 %</span></div>
+                  <div class="barra-phva"><span>Hacer</span><span class="pista"><i class="bg-H w81"></i></span><span>81 %</span></div>
+                  <div class="barra-phva"><span>Verificar</span><span class="pista"><i class="bg-V w60"></i></span><span>60 %</span></div>
+                  <div class="barra-phva"><span>Actuar</span><span class="pista"><i class="bg-A w100"></i></span><span>100 %</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vista" id="vista-estandar" role="tabpanel" aria-labelledby="pestana-estandar" tabindex="0" hidden>
+              <h4>Exámenes médicos ocupacionales</h4>
+              <p class="sub">Hacer · Gestión de la salud · <span class="tono pendiente">Pendiente</span></p>
+              <div class="app-dos">
+                <div class="caja">
+                  <h5>Expediente</h5>
+                  <dl class="ficha">
+                    <dt>Qué pide</dt><dd>Exámenes de ingreso, periódicos y de retiro</dd>
+                    <dt>Responde</dt><dd>Responsable SST</dd>
+                    <dt>Aprueba</dt><dd>Gerencia</dd>
+                    <dt>Soporte</dt><dd>Carpeta «Salud» en su nube</dd>
+                    <dt>Próxima fecha</dt><dd>30 de diciembre</dd>
+                  </dl>
+                </div>
+                <div class="caja">
+                  <h5>Historia</h5>
+                  <ol class="linea-tiempo">
+                    <li>Soporte cargado<small>12 de noviembre · Ana</small></li>
+                    <li>Aprobado<small>14 de noviembre · Gerencia</small></li>
+                    <li class="no">2 ingresos sin examen<small>Aviso del 18 de diciembre</small></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="vista" id="vista-autoevaluacion" role="tabpanel" aria-labelledby="pestana-autoevaluacion" tabindex="0" hidden>
+              <h4>Autoevaluación 2026</h4>
+              <p class="sub">Empresa de ejemplo S.A.S. · 21 estándares</p>
+              <div class="puntaje"><b>86 %</b><span><span class="tono ok">Aceptable</span><br>Cumple 18 de 21</span></div>
+              <div class="caja">
+                <h5>Plan de mejoramiento</h5>
+                <div class="app-tabla-scroll">
+                  <table class="tabla-app">
+                    <thead><tr><th scope="col">Estándar</th><th scope="col">Responsable</th><th scope="col">Fecha</th></tr></thead>
+                    <tbody>
+                      <tr><td>Indicadores del SG-SST</td><td>Responsable SST</td><td>31 ene.</td></tr>
+                      <tr><td>Simulacro anual</td><td>Brigada</td><td>15 feb.</td></tr>
+                      <tr><td>Auditoría anual</td><td>Auditor interno</td><td>28 feb.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="vista" id="vista-panel" role="tabpanel" aria-labelledby="pestana-panel" tabindex="0" hidden>
+              <h4>Empresas acompañadas</h4>
+              <p class="sub">Panel de MASEGTRA</p>
+              <div class="app-tabla-scroll">
+                <table class="tabla-app">
+                  <thead><tr><th scope="col">Empresa</th><th scope="col">Lista</th><th scope="col">Licencia</th></tr></thead>
+                  <tbody>
+                    <tr><td>Empresa de ejemplo S.A.S.</td><td>21 estándares</td><td><span class="tono ok">Vigente</span></td></tr>
+                    <tr><td>Comercializadora Ejemplo</td><td>7 estándares</td><td><span class="tono pendiente">Vence en 25 días</span></td></tr>
+                    <tr><td>Entidad pública de ejemplo</td><td>60 estándares</td><td><span class="tono ok">Vigente</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="seccion" id="como-trabajamos" aria-labelledby="titulo-pasos">
   <div class="contenedor">
-    <div class="cabeza">
+    <div class="cabeza revelar">
       <p class="antetitulo">Cómo trabajamos</p>
       <h2 id="titulo-pasos">Cuatro pasos, un mismo estándar</h2>
     </div>
     <ol class="pasos">
       <li class="paso revelar"><h3>Conversación inicial</h3><p>Entendemos su empresa, su tamaño, su clase de riesgo y a quién reporta hoy.</p></li>
-      <li class="paso revelar"><h3>Diagnóstico</h3><p>Hacemos la autoevaluación de la Res. 0312, identificamos faltantes y acordamos prioridades.</p></li>
+      <li class="paso revelar"><h3>Diagnóstico</h3><p>Hacemos la autoevaluación de la Res. 0312, vemos los faltantes y acordamos prioridades.</p></li>
       <li class="paso revelar"><h3>Implementación y control</h3><p>Ordenamos las evidencias en PHVA y hacemos seguimiento cada periodo.</p></li>
       <li class="paso revelar"><h3>Informe y mejora</h3><p>Entregamos el informe y el plan de mejoramiento, y ajustamos lo que se repite.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="seccion seccion-gris" id="equipo" aria-labelledby="titulo-equipo">
+<section class="seccion seccion-gris" id="servicios" aria-labelledby="titulo-servicios">
   <div class="contenedor">
-    <div class="cabeza">
+    <div class="cabeza revelar">
+      <p class="antetitulo">Servicios</p>
+      <h2 id="titulo-servicios">Consultoría SST-MA de principio a fin</h2>
+      <p>Trabajamos con la estructura de su organización y con el formato que le pide su cliente, su entidad contratante o su auditor.</p>
+    </div>
+    <div class="servicios">
+      <article class="servicio revelar">
+        <span class="num">01</span>
+        <h3>Diagnóstico y organización documental</h3>
+        <p>Revisamos la información SST-MA de su organización y la dejamos ordenada en una estructura común, dentro de su propia nube.</p>
+        <ul><li>Inventario de soportes y faltantes</li><li>Carpetas por área, sede y periodo</li></ul>
+      </article>
+      <article class="servicio revelar">
+        <span class="num">02</span>
+        <h3>Sistema de Gestión SST</h3>
+        <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
+        <ul><li>Autoevaluación y plan de mejoramiento</li><li>Plan anual, COPASST o Vigía y Comité de Convivencia</li><li>Matriz documental y personal</li></ul>
+      </article>
+      <article class="servicio revelar">
+        <span class="num">03</span>
+        <h3>Gestión ambiental</h3>
+        <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
+        <ul><li>Control de evidencias ambientales</li><li>Seguimiento a observaciones</li></ul>
+      </article>
+      <article class="servicio revelar">
+        <span class="num">04</span>
+        <h3>Auditoría interna e informes</h3>
+        <p>Revisión independiente antes de entregar, y el informe SST-MA consolidado para directivos, auditores o la entidad contratante.</p>
+        <ul><li>Lista de faltantes con responsable</li><li>Informe con estructura común</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
+  <div class="contenedor">
+    <div class="cabeza revelar">
       <p class="antetitulo">Equipo</p>
       <h2 id="titulo-equipo">Experiencia en campo y en tecnología</h2>
     </div>
     <div class="equipo">
-      <article class="persona tarjeta revelar">
+      <article class="persona revelar">
         <div class="iniciales" aria-hidden="true">VA</div>
         <div>
           <h3>Viviana Aldana</h3>
@@ -591,7 +414,7 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
           <p>Profesional en Seguridad y Salud en el Trabajo con licencia vigente desde 2017, especialista en SST y tecnóloga en control ambiental. Auditora interna en ISO 9001, ISO 45001 e ISO 14001. Nueve años en construcción, principalmente en interventorías de obra pública, como inspectora, residente y especialista SST-MA. Diseña el Modelo MASEGTRA: la estructura estándar de control e informe SST-MA.</p>
         </div>
       </article>
-      <article class="persona tarjeta revelar">
+      <article class="persona revelar">
         <div class="iniciales b" aria-hidden="true">BD</div>
         <div>
           <h3>Brian Daza</h3>
@@ -603,16 +426,16 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
   </div>
 </section>
 
-<section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+<section class="seccion seccion-gris" id="preguntas" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <div class="cabeza">
+    <div class="cabeza revelar">
       <p class="antetitulo">Preguntas frecuentes</p>
       <h2 id="titulo-preguntas">Lo que suelen preguntarnos</h2>
     </div>
     <div class="preguntas">
       <details>
         <summary>¿Qué estándares de la Res. 0312 aplican a mi empresa?</summary>
-        <p>Depende del número de trabajadores y de la clase de riesgo: 7 estándares hasta 10 trabajadores, 21 de 11 a 50, y 60 para más de 50 o para riesgo IV y V. En la conversación inicial lo confirmamos con su caso.</p>
+        <p>Depende del número de trabajadores y de la clase de riesgo: 7 estándares hasta 10 trabajadores, 21 de 11 a 50, y 60 para más de 50 o para riesgo IV y V. Puede verlo arriba, en «¿Qué le aplica?», y en la conversación inicial lo confirmamos con su caso.</p>
       </details>
       <details>
         <summary>¿Trabajan con entidades públicas?</summary>
@@ -624,7 +447,7 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
       </details>
       <details>
         <summary>¿Atienden proyectos de obra y contratistas?</summary>
-        <p>Sí. Además del sistema de gestión de la empresa, controlamos personal, aportes y soportes por proyecto y por contratista.</p>
+        <p>Sí, con nuestra consultoría. Además del sistema de gestión de la empresa, controlamos personal, aportes y soportes por proyecto y por contratista.</p>
       </details>
       <details>
         <summary>¿Qué es el programa de pilotos fundadores?</summary>
@@ -638,7 +461,7 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
   </div>
 </section>
 
-<section class="seccion seccion-contacto" id="contacto" aria-labelledby="titulo-contacto">
+<section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
   <div class="contenedor">
     <div class="contacto revelar">
       <div>
@@ -649,9 +472,10 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
           <li>Clase de riesgo</li>
           <li>Ciudades o sedes</li>
         </ul>
+        <p class="piloto"><b>Programa de pilotos fundadores.</b> Cupos limitados para empezar con UKAN en el primer trimestre de 2027. <a class="correo" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20">Quiero ser piloto</a></p>
       </div>
       <div class="datos">
-        <a class="boton boton-naranja" href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
+        <a class="boton boton-claro" href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
         <a class="correo" href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>
         <span class="lugar">Bogotá, Colombia</span>
       </div>
@@ -668,16 +492,16 @@ section{scroll-margin-top:calc(var(--alto-encabezado) + 8px)}
         <picture><source srcset="img/masegtra-simbolo.webp" type="image/webp"><img src="img/masegtra-simbolo.png" width="55" height="24" alt=""></picture>
         <span class="nombre">MASEGTRA</span>
       </a>
-      <small>© 2026 MASEGTRA · Bogotá, Colombia<br>UKAN es un servicio de MASEGTRA.</small>
+      <p>© 2026 MASEGTRA · Bogotá, Colombia. UKAN es un servicio de MASEGTRA.</p>
     </div>
     <nav class="pie-nav" aria-label="Pie de página">
-      <a href="#resolucion-0312">Resolución 0312</a>
+      <a href="#que-le-aplica">Resolución 0312</a>
+      <a href="#ukan">Plataforma UKAN</a>
       <a href="#servicios">Servicios</a>
-      <a href="#plataforma">Plataforma UKAN</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <p class="datos-personales"><strong>Tratamiento de datos personales.</strong> Este sitio no usa formularios, cookies ni herramientas de seguimiento, y sirve sus fuentes e imágenes desde este mismo dominio. Si nos escribe, usamos sus datos solo para responder su consulta, conforme a la Ley 1581 de 2012. Puede pedir que los actualicemos o eliminemos escribiendo a <a href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>.</p>
+    <p class="datos-personales"><strong>Tratamiento de datos personales.</strong> Este sitio no usa formularios que envíen datos, cookies ni herramientas de seguimiento, y sirve sus fuentes, imágenes y código desde este mismo dominio. Si nos escribe, usamos sus datos solo para responder su consulta, conforme a la Ley 1581 de 2012. Puede pedir que los actualicemos o eliminemos escribiendo a <a href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>.</p>
   </div>
 </footer>
 </body>
