@@ -6,7 +6,7 @@
 <title>MASEGTRA · SG-SST y Resolución 0312 para empresas en Colombia</title>
 <meta name="description" content="MASEGTRA acompaña a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo y Medio Ambiente: estándares mínimos de la Resolución 0312 según su tamaño y clase de riesgo, control mes a mes e informes listos. Con la plataforma UKAN.">
 <link rel="canonical" href="https://masegtra.com/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#05080e">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MASEGTRA">
@@ -45,30 +45,28 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="encabezado">
-  <div class="contenedor">
+  <nav class="capsula" aria-label="Secciones">
     <a class="marca" href="#inicio" aria-label="MASEGTRA, inicio">
-      <picture><source srcset="img/masegtra-simbolo.webp" type="image/webp"><img src="img/masegtra-simbolo.png" width="64" height="28" alt=""></picture>
+      <picture><source srcset="img/masegtra-simbolo.webp" type="image/webp"><img src="img/masegtra-simbolo.png" width="55" height="24" alt=""></picture>
       <span class="nombre">MASEGTRA</span>
     </a>
-    <nav class="nav" aria-label="Secciones">
-      <div class="enlaces">
-        <a href="#que-le-aplica">¿Qué le aplica?</a>
-        <a href="#como-trabajamos">Cómo trabajamos</a>
-        <a href="#ukan">UKAN</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#equipo">Equipo</a>
-        <a href="#preguntas">Preguntas</a>
-      </div>
-      <a class="btn btn-hablemos" href="#contacto">Hablemos</a>
-      <button class="btn dos menu-boton" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu-celular">Menú</button>
-    </nav>
-  </div>
+    <div class="enlaces">
+      <a href="#que-le-aplica">¿Qué le aplica?</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#ukan">UKAN</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+    <a class="pildora luz btn-hablemos" href="#contacto">Hablemos</a>
+    <button class="pildora menu-boton" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu-celular">Menú</button>
+  </nav>
   <div class="menu-celular" id="menu-celular" hidden>
     <ul>
       <li><a href="#que-le-aplica">¿Qué le aplica?</a></li>
+      <li><a href="#servicios">Servicios</a></li>
       <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
       <li><a href="#ukan">UKAN</a></li>
-      <li><a href="#servicios">Servicios</a></li>
       <li><a href="#equipo">Equipo</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -78,55 +76,78 @@
 
 <main id="contenido">
 
-<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+<section class="portada oscuro" id="inicio" aria-labelledby="titulo-portada">
+  <div class="fondo" aria-hidden="true"><div class="rejilla"></div><div class="haz"></div><div class="haz fino"></div><div class="brasa"></div></div>
   <div class="contenedor">
-    <div>
-      <p class="rotulo">Consultoría SST-MA y plataforma UKAN</p>
-      <h1 id="titulo-portada">Su SG-SST en regla con la Res.&nbsp;0312, estándar por estándar.</h1>
-      <p class="entrada">Acompañamos a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo y Medio Ambiente. Con UKAN, cada estándar que le aplica tiene su soporte, su responsable y su fecha.</p>
-      <div class="acciones">
-        <a class="btn" href="#que-le-aplica">Ver qué le aplica</a>
-        <a class="ir" href="mailto:contacto@masegtra.com?subject=Quiero%20conversar%20sobre%20el%20SG-SST%20de%20mi%20empresa&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Agendar una conversación</a>
-      </div>
-    </div>
-    <div>
-      <div class="rueda" id="anillo-portada">
-        <div class="centro" aria-live="polite"><b>60</b><span>estándares mínimos de la Res.&nbsp;0312</span></div>
-      </div>
-      <div class="ciclos" role="group" aria-label="Ver una etapa del ciclo PHVA en el anillo">
-        <button type="button" data-ciclo="P" aria-pressed="false"><b>Planear</b><span>22 estándares</span></button>
-        <button type="button" data-ciclo="H" aria-pressed="false"><b>Hacer</b><span>30 estándares</span></button>
-        <button type="button" data-ciclo="V" aria-pressed="false"><b>Verificar</b><span>4 estándares</span></button>
-        <button type="button" data-ciclo="A" aria-pressed="false"><b>Actuar</b><span>4 estándares</span></button>
-      </div>
-      <p class="pie-anillo">Una marca por cada estándar de la Res.&nbsp;0312 de 2019, en el orden de la norma. Así se ve una empresa con los 60 al día.</p>
+    <p class="chip" data-aparece><span class="punto"></span><span>Consultoría SST&#8209;MA y plataforma UKAN</span></p>
+    <h1 id="titulo-portada" class="palabras">Su SG-SST en regla con la Res.&nbsp;0312, estándar por estándar.</h1>
+    <p class="bajada" data-aparece>Acompañamos a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo y Medio Ambiente. Con UKAN, cada estándar que le aplica tiene su soporte, su responsable y su fecha.</p>
+    <div class="acciones" data-aparece>
+      <a class="pildora luz grande" href="#que-le-aplica">Ver qué le aplica</a>
+      <a class="pildora vidrio grande" href="mailto:contacto@masegtra.com?subject=Quiero%20conversar%20sobre%20el%20SG-SST%20de%20mi%20empresa&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Agendar una conversación</a>
     </div>
   </div>
-</section>
 
-<section class="seccion papel" aria-labelledby="titulo-problema">
-  <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Lo que resolvemos</p>
-      <h2 id="titulo-problema">El cumplimiento <span class="nw">SST-MA</span> no debería ser una carrera contra el reloj</h2>
-    </div>
-    <ul class="problemas">
-      <li><h3>Información dispersa</h3><p>Soportes repartidos entre correos, carpetas y memorias, sin una estructura común entre áreas y sedes.</p></li>
-      <li><h3>Evidencia que nadie revisa</h3><p>Actas del COPASST, capacitaciones y evaluaciones médicas que se miran solo antes de la auditoría.</p></li>
-      <li><h3>Hallazgos que se veían venir</h3><p>Observaciones de auditores, la ARL o los clientes por faltantes que se podían ver semanas antes.</p></li>
+  <figure class="placa" aria-label="UKAN conecta lo que pide la norma: estándares, soportes, personal, comité, indicadores y plan de mejora" data-aparece>
+    <svg class="pistas-svg" viewBox="0 0 1200 420" aria-hidden="true" focusable="false">
+      <g class="cables">
+        <path d="M206 92 H360 Q384 92 384 116 V160 Q384 176 400 176 H540"/>
+        <path d="M176 232 H540"/>
+        <path d="M236 352 H380 Q404 352 404 328 V280 Q404 264 420 264 H540"/>
+        <path d="M994 92 H840 Q816 92 816 116 V160 Q816 176 800 176 H660"/>
+        <path d="M1024 232 H660"/>
+        <path d="M964 352 H820 Q796 352 796 328 V280 Q796 264 780 264 H660"/>
+        <path d="M600 150 V40"/>
+        <path d="M600 270 V400"/>
+      </g>
+      <g class="pulsos">
+        <path pathLength="1000" d="M206 92 H360 Q384 92 384 116 V160 Q384 176 400 176 H540"/>
+        <path pathLength="1000" d="M176 232 H540"/>
+        <path pathLength="1000" d="M236 352 H380 Q404 352 404 328 V280 Q404 264 420 264 H540"/>
+        <path pathLength="1000" d="M994 92 H840 Q816 92 816 116 V160 Q816 176 800 176 H660"/>
+        <path pathLength="1000" d="M1024 232 H660"/>
+        <path pathLength="1000" d="M964 352 H820 Q796 352 796 328 V280 Q796 264 780 264 H660"/>
+        <path pathLength="1000" d="M600 40 V150"/>
+        <path pathLength="1000" d="M600 400 V270"/>
+      </g>
+      <g class="pines">
+        <rect x="532" y="170" width="10" height="12" rx="2"/><rect x="532" y="226" width="10" height="12" rx="2"/><rect x="532" y="258" width="10" height="12" rx="2"/>
+        <rect x="658" y="170" width="10" height="12" rx="2"/><rect x="658" y="226" width="10" height="12" rx="2"/><rect x="658" y="258" width="10" height="12" rx="2"/>
+      </g>
+    </svg>
+    <div class="nucleo"><span class="palabra-ukan">UKAN</span><span class="sub">Res. 0312</span></div>
+    <ul class="nodos">
+      <li class="n1"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3"/></svg></span><span class="txt">60 estándares</span></li>
+      <li class="n2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2 2h9v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg></span><span class="txt">Soportes en su nube</span></li>
+      <li class="n3"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span class="txt">Personal y exámenes</span></li>
+      <li class="n4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="9" r="2.6"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 19c.6-2.8 2.5-4.3 5-4.3s4.4 1.5 5 4.3M11.5 19c.6-2.8 2.5-4.3 5-4.3s4.4 1.5 5 4.3"/></svg></span><span class="txt">COPASST o Vigía</span></li>
+      <li class="n5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg></span><span class="txt">Indicadores</span></li>
+      <li class="n6"><span class="ico"><svg viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 1 0 1.2 6"/><path d="M19.5 3.5V8H15"/></svg></span><span class="txt">Plan de mejora</span></li>
     </ul>
-  </div>
+  </figure>
 </section>
 
-<section class="seccion" id="que-le-aplica" aria-labelledby="titulo-aplica">
+<section class="claro calcular" id="que-le-aplica" aria-labelledby="titulo-aplica">
   <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Resolución 0312 de 2019</p>
-      <h2 id="titulo-aplica">¿Qué le aplica a su empresa?</h2>
-      <p>Indique cuántos trabajadores tiene y su clase de riesgo más alta. Es la misma regla que usa UKAN. No pedimos ni guardamos ningún dato: el cálculo se hace en su navegador.</p>
+    <div class="cabeza-sec centro-txt">
+      <p class="chip claro-chip" data-aparece><span class="punto"></span>Resolución 0312 de 2019</p>
+      <h2 id="titulo-aplica" class="palabras">¿Qué le aplica a su empresa?</h2>
+      <p data-aparece>Indique cuántos trabajadores tiene y su clase de riesgo más alta. Es la misma regla que usa UKAN. No pedimos ni guardamos ningún dato: el cálculo se hace en su navegador.</p>
     </div>
     <div class="calculo">
-      <form action="#" aria-label="Datos de la empresa">
+      <div class="tarjeta-luz" data-aparece>
+        <div class="luz-esquina" aria-hidden="true"></div>
+        <div class="rueda" id="anillo-calculo"><div class="centro"><b>21</b><span>estándares</span></div></div>
+        <div aria-live="polite">
+          <p class="dice" id="dice-lista">A su empresa le aplican <b>21 estándares mínimos</b>, por tener de 11 a 50 trabajadores y riesgo I.</p>
+          <dl class="datos-norma">
+            <div><dt>Norma</dt><dd id="norma-lista">Resolución 0312 de 2019, artículo 9.</dd></div>
+            <div><dt>Comité</dt><dd><span id="comite">COPASST, con 1 representante por la empresa y 1 por los trabajadores, cada uno con suplente.</span><small id="norma-comite">Resolución 2013 de 1986, artículos 1 y 2.</small></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="tarjeta-blanca" data-aparece>
+<form action="#" aria-label="Datos de la empresa">
         <div class="campo">
           <label for="trabajadores">Trabajadores</label>
           <p class="ayuda" id="ayuda-trabajadores">Empleados directos, incluidos los aprendices SENA en etapa práctica (Ley 2466 de 2025).</p>
@@ -151,18 +172,6 @@
           </fieldset>
         </div>
       </form>
-
-      <div>
-        <div class="resultado">
-          <div class="rueda" id="anillo-calculo"><div class="centro"><b>21</b><span>estándares</span></div></div>
-          <div aria-live="polite">
-            <p class="dice" id="dice-lista">A su empresa le aplican <b>21 estándares mínimos</b>, por tener de 11 a 50 trabajadores y riesgo I.</p>
-            <dl class="datos-norma">
-              <div><dt>Norma</dt><dd id="norma-lista">Resolución 0312 de 2019, artículo 9.</dd></div>
-              <div><dt>Comité</dt><dd><span id="comite">COPASST, con 1 representante por la empresa y 1 por los trabajadores, cada uno con suplente.</span><small id="norma-comite">Resolución 2013 de 1986, artículos 1 y 2.</small></dd></div>
-            </dl>
-          </div>
-        </div>
         <details class="lista-estandares">
           <summary id="cuantos-lista">Ver los 21 estándares</summary>
           <div id="detalle-lista"></div>
@@ -171,53 +180,112 @@
     </div>
     <p class="nota">Las unidades de producción agropecuaria con 10 o menos trabajadores tienen sus propios estándares. Esta guía no reemplaza la revisión de su caso: en la conversación inicial lo confirmamos.</p>
   </div>
+  <div class="cinta" aria-hidden="true"><div class="fila" id="fila-1"></div><div class="fila al-reves" id="fila-2"></div></div>
 </section>
 
-<section class="seccion papel" id="como-trabajamos" aria-labelledby="titulo-ciclo">
+<section class="oscuro servicios-sec" id="servicios" aria-labelledby="titulo-servicios">
   <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Cómo trabajamos</p>
-      <h2 id="titulo-ciclo">Llevamos su sistema por el ciclo completo</h2>
-      <p>Cada etapa de nuestro acompañamiento corresponde a un tramo del ciclo PHVA que pide la norma.</p>
+    <div class="cabeza-sec centro-txt">
+      <p class="chip" data-aparece><span class="punto"></span>Servicios</p>
+      <h2 id="titulo-servicios" class="palabras">Consultoría <span class="nw">SST-MA</span> de principio a fin</h2>
+      <p data-aparece>Trabajamos con la estructura de su organización y con el formato que le pide su cliente, su entidad contratante o su auditor.</p>
     </div>
-    <div class="ciclo-servicio">
-      <div class="fijo"><div class="rueda" id="anillo-ciclo"><div class="centro"><b>0</b><span>de 60</span></div></div></div>
-      <ol>
-        <li class="etapa" data-k="P">
-          <p class="que">Planear · 22 estándares</p>
-          <h3>Diagnóstico y plan</h3>
-          <p>Conversamos sobre su empresa, hacemos la autoevaluación de la Res.&nbsp;0312 y acordamos prioridades.</p>
-          <ul class="trazos"><li>Responsable del SG-SST, política y objetivos</li><li>COPASST o Vigía y Comité de Convivencia</li><li>Plan anual de trabajo firmado</li></ul>
-        </li>
-        <li class="etapa" data-k="H">
-          <p class="que">Hacer · 30 estándares</p>
-          <h3>Implementación con soporte</h3>
-          <p>Ponemos en marcha lo que falta y ordenamos cada evidencia en su propia nube.</p>
-          <ul class="trazos"><li>Evaluaciones médicas y condiciones de salud</li><li>Matriz de peligros y medidas de control</li><li>Plan de emergencias y brigada</li></ul>
-        </li>
-        <li class="etapa" data-k="V">
-          <p class="que">Verificar · 4 estándares</p>
-          <h3>Seguimiento cada periodo</h3>
-          <p>Revisamos indicadores y faltantes antes de que lleguen el auditor o la ARL.</p>
-          <ul class="trazos"><li>Indicadores del SG-SST</li><li>Auditoría y revisión por la alta dirección</li></ul>
-        </li>
-        <li class="etapa" data-k="A">
-          <p class="que">Actuar · 4 estándares</p>
-          <h3>Mejora que se nota</h3>
-          <p>Con el informe, el plan de mejoramiento y las acciones correctivas, ajustamos lo que se repite.</p>
-          <ul class="trazos"><li>Acciones preventivas y correctivas</li><li>Plan de mejoramiento con responsable y fecha</li></ul>
-        </li>
-      </ol>
+    <div class="mosaico">
+      <article class="pieza ancha" data-aparece>
+        <div class="escena carpetas" aria-hidden="true">
+          <div class="casillas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cubo"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2 2h9v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg></div>
+        </div>
+        <h3>Diagnóstico y organización documental</h3>
+        <p>Revisamos la información <span class="nw">SST-MA</span> de su organización y la dejamos ordenada en una estructura común, dentro de su propia nube.</p>
+        <ul class="trazos"><li>Inventario de soportes y faltantes</li><li>Carpetas por área, sede y periodo</li></ul>
+      </article>
+      <article class="pieza" data-aparece>
+        <div class="escena ciclo" aria-hidden="true">
+          <div class="rueda-mini"><span class="barrido"></span><b>P</b><b>H</b><b>V</b><b>A</b></div>
+        </div>
+        <h3>Sistema de Gestión SST</h3>
+        <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
+        <ul class="trazos"><li>Autoevaluación y plan de mejoramiento</li><li>Plan anual, COPASST o Vigía y Comité de Convivencia</li></ul>
+      </article>
+      <article class="pieza" data-aparece>
+        <div class="escena ondas" aria-hidden="true"><i></i><i></i><i></i><span class="gota"></span></div>
+        <h3>Gestión ambiental</h3>
+        <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
+        <ul class="trazos"><li>Control de evidencias ambientales</li><li>Seguimiento a observaciones</li></ul>
+      </article>
+      <article class="pieza ancha" data-aparece>
+        <div class="escena informe" aria-hidden="true">
+          <div class="hoja-esc"><i></i><i></i><i></i><i></i><i></i><span class="barra-luz"></span></div>
+          <ul class="faltantes"><li><span class="marca-ok"></span>Política firmada</li><li><span class="marca-ok"></span>Matriz de peligros</li><li><span class="marca-falta"></span>Acta del COPASST</li></ul>
+        </div>
+        <h3>Auditoría interna e informes</h3>
+        <p>Revisión independiente antes de entregar, y el informe <span class="nw">SST-MA</span> consolidado para directivos, auditores o la entidad contratante.</p>
+        <ul class="trazos"><li>Lista de faltantes con responsable</li><li>Informe con estructura común</li></ul>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="seccion" id="ukan" aria-labelledby="titulo-ukan">
+<section class="claro" id="como-trabajamos" aria-labelledby="titulo-ciclo">
   <div class="contenedor">
-    <div class="cabeza-sec">
-      <div class="ukan-cab"><span class="palabra-ukan">UKAN</span><span class="estado-piloto">Plataforma de MASEGTRA · pilotos en 2027</span></div>
-      <h2 id="titulo-ukan">El cumplimiento se ve</h2>
-      <p>Estas pantallas muestran el diseño de UKAN con una empresa de ejemplo de 21 estándares. Los datos son ficticios.</p>
+    <div class="cabeza-sec centro-txt">
+      <p class="chip claro-chip" data-aparece><span class="punto"></span>Cómo trabajamos</p>
+      <h2 id="titulo-ciclo" class="palabras">Llevamos su sistema por el ciclo completo</h2>
+      <p data-aparece>Cada etapa de nuestro acompañamiento corresponde a un tramo del ciclo PHVA que pide la norma.</p>
+    </div>
+    <ol class="etapas" id="etapas">
+      <li class="etapa" data-k="P" data-aparece>
+        <p class="que"><span class="letra">P</span>Planear · 22 estándares</p>
+        <h3>Diagnóstico y plan</h3>
+        <p>Conversamos sobre su empresa, hacemos la autoevaluación de la Res.&nbsp;0312 y acordamos prioridades.</p>
+        <ul class="trazos"><li>Responsable del SG-SST, política y objetivos</li><li>COPASST o Vigía y Comité de Convivencia</li><li>Plan anual de trabajo firmado</li></ul>
+      </li>
+      <li class="etapa" data-k="H" data-aparece>
+        <p class="que"><span class="letra">H</span>Hacer · 30 estándares</p>
+        <h3>Implementación con soporte</h3>
+        <p>Ponemos en marcha lo que falta y ordenamos cada evidencia en su propia nube.</p>
+        <ul class="trazos"><li>Evaluaciones médicas y condiciones de salud</li><li>Matriz de peligros y medidas de control</li><li>Plan de emergencias y brigada</li></ul>
+      </li>
+      <li class="etapa" data-k="V" data-aparece>
+        <p class="que"><span class="letra">V</span>Verificar · 4 estándares</p>
+        <h3>Seguimiento cada periodo</h3>
+        <p>Revisamos indicadores y faltantes antes de que lleguen el auditor o la ARL.</p>
+        <ul class="trazos"><li>Indicadores del SG-SST</li><li>Auditoría y revisión por la alta dirección</li></ul>
+      </li>
+      <li class="etapa" data-k="A" data-aparece>
+        <p class="que"><span class="letra">A</span>Actuar · 4 estándares</p>
+        <h3>Mejora que se nota</h3>
+        <p>Con el informe, el plan de mejoramiento y las acciones correctivas, ajustamos lo que se repite.</p>
+        <ul class="trazos"><li>Acciones preventivas y correctivas</li><li>Plan de mejoramiento con responsable y fecha</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="oscuro momento" id="sesenta" aria-labelledby="titulo-sesenta">
+  <div class="fondo" aria-hidden="true"><div class="estrellas"></div><div class="halo-grande"></div></div>
+  <div class="contenedor">
+    <h2 id="titulo-sesenta" class="palabras">Los 60 estándares de la Res.&nbsp;0312, uno por uno.</h2>
+    <div class="gran-anillo">
+      <div class="rueda" id="anillo-portada"><div class="centro"><b id="contador">60</b><span>estándares mínimos</span></div></div>
+    </div>
+    <div class="ciclos" role="group" aria-label="Ver un ciclo del PHVA">
+      <button type="button" data-ciclo="P" aria-pressed="false"><b>Planear</b><span>22 estándares</span></button>
+      <button type="button" data-ciclo="H" aria-pressed="false"><b>Hacer</b><span>30 estándares</span></button>
+      <button type="button" data-ciclo="V" aria-pressed="false"><b>Verificar</b><span>4 estándares</span></button>
+      <button type="button" data-ciclo="A" aria-pressed="false"><b>Actuar</b><span>4 estándares</span></button>
+    </div>
+    <p class="pie-anillo">Una marca por cada estándar, en el orden de la norma. Pase el cursor por una marca para ver cuál es.</p>
+  </div>
+</section>
+
+<section class="claro ukan-sec" id="ukan" aria-labelledby="titulo-ukan">
+  <div class="contenedor">
+    <div class="cabeza-sec centro-txt">
+      <div class="ukan-cab" data-aparece><span class="palabra-ukan">UKAN</span><span class="estado-piloto">Plataforma de MASEGTRA · pilotos en 2027</span></div>
+      <h2 id="titulo-ukan" class="palabras">El cumplimiento se ve</h2>
+      <p data-aparece>Estas pantallas muestran el diseño de UKAN con una empresa de ejemplo de 21 estándares. Los datos son ficticios.</p>
     </div>
 
     <div class="pestanas" role="tablist" aria-label="Pantallas de UKAN">
@@ -229,7 +297,7 @@
     <p class="explica" id="texto-expediente" hidden>Qué pide la norma, el soporte en su nube, quién responde, quién aprueba y la historia de cada cambio. Pruebe el botón azul.</p>
     <p class="explica" id="texto-panel" hidden>Lo estamos construyendo: el equipo de MASEGTRA verá el avance de cada cliente solo en cifras, nunca sus documentos ni los datos de su personal.</p>
 
-    <figure class="app" aria-label="Pantallas de UKAN con datos ficticios">
+    <div class="ventana" data-aparece><figure class="app" aria-label="Pantallas de UKAN con datos ficticios">
       <div class="app-barra"><span class="palabra-ukan">UKAN</span><span id="barra-cuenta">Empresa de ejemplo S.A.S.</span><span class="ficticio">Datos ficticios</span></div>
       <div class="app-main">
 
@@ -310,55 +378,25 @@
         </div>
 
       </div>
-    </figure>
+    </figure></div>
   </div>
 </section>
 
-<section class="seccion papel" id="servicios" aria-labelledby="titulo-servicios">
+<section class="oscuro" id="equipo" aria-labelledby="titulo-equipo">
   <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Servicios</p>
-      <h2 id="titulo-servicios">Consultoría <span class="nw">SST-MA</span> de principio a fin</h2>
-      <p>Trabajamos con la estructura de su organización y con el formato que le pide su cliente, su entidad contratante o su auditor.</p>
-    </div>
-    <div class="servicios">
-      <article class="servicio">
-        <h3>Diagnóstico y organización documental</h3>
-        <p>Revisamos la información SST-MA de su organización y la dejamos ordenada en una estructura común, dentro de su propia nube.</p>
-        <ul class="trazos"><li>Inventario de soportes y faltantes</li><li>Carpetas por área, sede y periodo</li></ul>
-      </article>
-      <article class="servicio">
-        <h3>Sistema de Gestión SST</h3>
-        <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
-        <ul class="trazos"><li>Autoevaluación y plan de mejoramiento</li><li>Plan anual, COPASST o Vigía y Comité de Convivencia</li></ul>
-      </article>
-      <article class="servicio">
-        <h3>Gestión ambiental</h3>
-        <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
-        <ul class="trazos"><li>Control de evidencias ambientales</li><li>Seguimiento a observaciones</li></ul>
-      </article>
-      <article class="servicio">
-        <h3>Auditoría interna e informes</h3>
-        <p>Revisión independiente antes de entregar, y el informe SST-MA consolidado para directivos, auditores o la entidad contratante.</p>
-        <ul class="trazos"><li>Lista de faltantes con responsable</li><li>Informe con estructura común</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
-  <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Equipo</p>
-      <h2 id="titulo-equipo">Experiencia en campo y en tecnología</h2>
+    <div class="cabeza-sec centro-txt">
+      <p class="chip" data-aparece><span class="punto"></span>Equipo</p>
+      <h2 id="titulo-equipo" class="palabras">Experiencia en campo y en tecnología</h2>
     </div>
     <div class="equipo">
-      <article class="persona">
+      <article class="persona" data-aparece>
+        <span class="inicial" aria-hidden="true">VA</span>
         <h3>Viviana Aldana</h3>
-        <p class="rol">Cofundadora · Dirección SST-MA</p>
-        <p>Profesional en Seguridad y Salud en el Trabajo con licencia vigente desde 2017, especialista en SST y tecnóloga en control ambiental. Auditora interna en ISO 9001, ISO 45001 e ISO 14001. Nueve años en construcción, principalmente en interventorías de obra pública, como inspectora, residente y especialista SST-MA. Diseña el Modelo MASEGTRA: la estructura estándar de control e informe SST-MA.</p>
+        <p class="rol">Cofundadora · Dirección <span class="nw">SST-MA</span></p>
+        <p>Profesional en Seguridad y Salud en el Trabajo con licencia vigente desde 2017, especialista en SST y tecnóloga en control ambiental. Auditora interna en ISO 9001, ISO 45001 e ISO 14001. Nueve años en construcción, principalmente en interventorías de obra pública, como inspectora, residente y especialista <span class="nw">SST-MA</span>. Diseña el Modelo MASEGTRA: la estructura estándar de control e informe <span class="nw">SST-MA</span>.</p>
       </article>
-      <article class="persona">
+      <article class="persona" data-aparece>
+        <span class="inicial" aria-hidden="true">BD</span>
         <h3>Brian Daza</h3>
         <p class="rol">Cofundador · Tecnología</p>
         <p>Ingeniero de sistemas y tecnólogo electrónico, con 12 años en operación de tecnología y liderazgo de equipos. Dirige la plataforma y la seguridad de la información.</p>
@@ -367,34 +405,33 @@
   </div>
 </section>
 
-<section class="seccion papel" id="preguntas" aria-labelledby="titulo-preguntas">
-  <div class="contenedor">
-    <div class="cabeza-sec">
-      <p class="rotulo">Preguntas frecuentes</p>
-      <h2 id="titulo-preguntas">Lo que suelen preguntarnos</h2>
+<section class="oscuro" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="contenedor estrecho">
+    <div class="cabeza-sec centro-txt">
+      <h2 id="titulo-preguntas" class="palabras">Lo que suelen preguntarnos</h2>
     </div>
-    <div class="preguntas">
-      <details>
+<div class="preguntas">
+      <details data-aparece>
         <summary>¿Qué estándares de la Res. 0312 aplican a mi empresa?</summary>
         <p>Depende del número de trabajadores y de la clase de riesgo: 7 estándares hasta 10 trabajadores, 21 de 11 a 50, y 60 para más de 50 o para riesgo IV y V. Puede verlo arriba, en «¿Qué le aplica?», y en la conversación inicial lo confirmamos con su caso.</p>
       </details>
-      <details>
+      <details data-aparece>
         <summary>¿Trabajan con entidades públicas?</summary>
         <p>Sí. Acompañamos a empresas privadas, entidades públicas y equipos de control interno de cualquier sector económico.</p>
       </details>
-      <details>
+      <details data-aparece>
         <summary>¿Dónde quedan los documentos de mi empresa?</summary>
         <p>En su propia nube. UKAN guarda estados, aprobaciones y referencias a los archivos, no copias. Los primeros pilotos funcionan con Microsoft 365; si su empresa usa otra nube, escríbanos.</p>
       </details>
-      <details>
+      <details data-aparece>
         <summary>¿Atienden proyectos de obra y contratistas?</summary>
         <p>Sí, con nuestra consultoría. La versión inicial de UKAN cubre el sistema de gestión de la empresa según la Res.&nbsp;0312; el control por proyecto y por contratista llega en un módulo posterior.</p>
       </details>
-      <details>
+      <details data-aparece>
         <summary>¿Qué es el programa de pilotos fundadores?</summary>
         <p>Un grupo limitado de organizaciones que empiezan con UKAN en el primer trimestre de 2027, con acompañamiento directo de nuestro equipo. Escríbanos para conocer las condiciones.</p>
       </details>
-      <details>
+      <details data-aparece>
         <summary>¿Cómo empezamos?</summary>
         <p>Escríbanos con el número de trabajadores, la clase de riesgo y las sedes de su empresa. Le respondemos con una propuesta para empezar.</p>
       </details>
@@ -402,23 +439,28 @@
   </div>
 </section>
 
-<section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
-  <div class="contenedor">
+<section class="cierre" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="bloque" data-aparece>
+    <div class="esquinas" aria-hidden="true"></div>
     <div class="contacto">
       <div>
-        <h2 id="titulo-contacto">Hablemos de su empresa</h2>
+        <h2 id="titulo-contacto" class="palabras">Hablemos de su empresa</h2>
         <p>Cuéntenos cómo está su SG-SST y a quién reporta. Le respondemos con una propuesta para empezar.</p>
         <ul class="pistas" aria-label="Datos que nos ayudan a responder más rápido">
           <li>Número de trabajadores</li>
           <li>Clase de riesgo</li>
           <li>Ciudades o sedes</li>
         </ul>
-        <p class="piloto"><b>Programa de pilotos fundadores.</b> Cupos limitados para empezar con UKAN en el primer trimestre de 2027. <a class="ir" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20">Quiero ser piloto</a></p>
+        <div class="acciones">
+          <a class="pildora oscura grande" href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
+          <a class="correo" href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>
+        </div>
       </div>
-      <div class="datos">
-        <a class="btn" href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
-        <a class="correo" href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>
-        <span class="mudo">Bogotá, Colombia</span>
+      <div class="piloto">
+        <p class="chip"><span class="punto"></span>Cupos limitados</p>
+        <h3>Programa de pilotos fundadores</h3>
+        <p>Un grupo limitado de organizaciones empieza con UKAN en el primer trimestre de 2027, con acompañamiento directo de nuestro equipo.</p>
+        <a class="pildora luz" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20">Quiero ser piloto</a>
       </div>
     </div>
   </div>
@@ -426,7 +468,7 @@
 
 </main>
 
-<footer class="pie">
+<footer class="pie oscuro">
   <div class="contenedor">
     <div>
       <a class="marca" href="#inicio">
