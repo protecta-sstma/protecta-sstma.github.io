@@ -222,7 +222,7 @@
     fila.innerHTML = trozo + trozo;
   });
 
-  // ¿Qué le aplica? La misma regla de UKAN (standardsListFor, committeeFor y copasstSeats en @cca/shared).
+  // Sus estándares: la misma regla de UKAN (standardsListFor, committeeFor y copasstSeats en @cca/shared).
   var trabajadores = document.getElementById('trabajadores');
   var deslizador = document.getElementById('trabajadores-rango');
   var clases = document.querySelectorAll('input[name="clase"]');
