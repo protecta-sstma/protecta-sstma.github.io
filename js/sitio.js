@@ -1,4 +1,4 @@
-// masegtra.com · interacciones. Sin librerías ni servicios externos: nada sale del navegador.
+// masegtra.com · interacciones (versión 3). Sin librerías ni servicios externos: nada sale del navegador.
 // Lista de los 60 estándares (Res. 0312 de 2019), copiada de ukan/diseno/prototipo/std.json.
 // Columnas: código, nombre, ciclo PHVA, listas donde aparece (1 = 7 estándares, 2 = 21, 4 = 60).
 (function () {
@@ -151,22 +151,51 @@
     });
   }
 
-  // Portada: los 60 estándares, al día. Al pasar por una marca se ve qué estándar es.
+  // Momento grande: los 60 estándares se encienden uno por uno al llegar a la sección.
   var rPortada = document.getElementById('anillo-portada');
   if (rPortada) {
-    var todos = estandaresDe(60).map(function (i) { i.s = 'ok'; return i; });
-    var svgPortada = pintar(rPortada, todos, { codigos: true, entra: true });
+    var todos = estandaresDe(60);
+    var svgPortada = pintar(rPortada, todos, { codigos: true });
+    var marcas = svgPortada.querySelectorAll('.m');
+    marcas.forEach(function (m) { m.style.setProperty('--i', m.getAttribute('data-i')); });
     var centro = rPortada.querySelector('.centro');
+    var contador = document.getElementById('contador');
+    var momento = document.getElementById('sesenta');
     var botones = document.querySelectorAll('[data-ciclo]');
-    var cicloElegido = null;
+    var cicloElegido = null, encendido = false;
     var CENTRO_INICIAL = centro.innerHTML;
+    function encender() {
+      if (encendido) return;
+      encendido = true;
+      momento.classList.add('encendido');
+      marcas.forEach(function (m) { m.classList.add('m-ok'); });
+      todos.forEach(function (i) { i.s = 'ok'; });
+      if (menosMovimiento || !contador) return;
+      var inicio = null, dur = 60 * 22 + 400;
+      function paso(t) {
+        if (inicio === null) inicio = t;
+        var f = Math.min(1, (t - inicio) / dur);
+        contador.textContent = String(Math.round(60 * f));
+        if (f < 1) requestAnimationFrame(paso);
+      }
+      contador.textContent = '0';
+      requestAnimationFrame(paso);
+    }
+    if (menosMovimiento || !('IntersectionObserver' in window)) encender();
+    else {
+      var vigiaMomento = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { encender(); vigiaMomento.disconnect(); }
+      }, { threshold: 0.35 });
+      vigiaMomento.observe(momento);
+    }
     function mostrarCiclo() {
-      if (cicloElegido === null) { centro.innerHTML = CENTRO_INICIAL; return; }
+      if (cicloElegido === null) { centro.innerHTML = CENTRO_INICIAL; contador = document.getElementById('contador'); return; }
       var cuantos = todos.filter(function (i) { return i.k === cicloElegido; }).length;
       centro.innerHTML = '<b>' + cuantos + '</b><span>estándares de ' + nombreCiclo(cicloElegido) + ', ' + PESO[cicloElegido].replace(' ', '\u00a0') + ' del puntaje</span>';
     }
     botones.forEach(function (b) {
       b.addEventListener('click', function () {
+        encender();
         var k = b.getAttribute('data-ciclo');
         cicloElegido = cicloElegido === k ? null : k;
         botones.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-ciclo') === cicloElegido)); });
@@ -182,6 +211,16 @@
     });
     svgPortada.addEventListener('mouseleave', mostrarCiclo);
   }
+
+  // Cinta: los estándares pasan, en dos filas que van en sentidos contrarios.
+  [['fila-1', 0], ['fila-2', 30]].forEach(function (f) {
+    var fila = document.getElementById(f[0]);
+    if (!fila) return;
+    var trozo = STD.slice(f[1], f[1] + 30).map(function (r) {
+      return '<span><b>' + esc(r[0]) + '</b>' + esc(r[1]) + '</span>';
+    }).join('');
+    fila.innerHTML = trozo + trozo;
+  });
 
   // ¿Qué le aplica? La misma regla de UKAN (standardsListFor, committeeFor y copasstSeats en @cca/shared).
   var trabajadores = document.getElementById('trabajadores');
@@ -263,36 +302,6 @@
     });
     clases.forEach(function (c) { c.addEventListener('change', function () { calcular(true); }); });
     calcular(false);
-  }
-
-  // PHVA: el anillo se completa al bajar. Cada etapa del servicio llena su tramo.
-  var rCiclo = document.getElementById('anillo-ciclo');
-  if (rCiclo) {
-    var itemsCiclo = estandaresDe(60);
-    var svgCiclo = pintar(rCiclo, itemsCiclo, {});
-    var centroCiclo = rCiclo.querySelector('.centro');
-    var ORDEN = ['P', 'H', 'V', 'A'];
-    function llenarHasta(k) {
-      var hasta = ORDEN.indexOf(k);
-      svgCiclo.querySelectorAll('.tramo').forEach(function (t) {
-        var i = ORDEN.indexOf(t.getAttribute('data-k'));
-        t.querySelectorAll('.m').forEach(function (m) {
-          m.classList.toggle('m-ok', i <= hasta);
-        });
-        t.classList.toggle('off', i > hasta);
-      });
-      var hechos = itemsCiclo.filter(function (i) { return ORDEN.indexOf(i.k) <= hasta; }).length;
-      centroCiclo.innerHTML = '<b>' + hechos + '</b><span>de 60 · ' + nombreCiclo(k) + '</span>';
-    }
-    var etapas = document.querySelectorAll('.etapa[data-k]');
-    if ('IntersectionObserver' in window) {
-      var vigia = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (en) { if (en.isIntersecting) llenarHasta(en.target.getAttribute('data-k')); });
-      }, { rootMargin: '-40% 0px -45% 0px' });
-      etapas.forEach(function (e) { vigia.observe(e); });
-    } else {
-      llenarHasta('A');
-    }
   }
 
   // Recorrido de UKAN, con una empresa de ejemplo de 21 estándares (datos ficticios).
@@ -380,7 +389,7 @@
 
   // Sección actual en el menú
   if ('IntersectionObserver' in window) {
-    var enlaces = document.querySelectorAll('.nav .enlaces a');
+    var enlaces = document.querySelectorAll('.capsula .enlaces a');
     var secciones = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -392,4 +401,61 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (s) { secciones.observe(s); });
   }
+
+  // Títulos que entran palabra por palabra.
+  function partir(el) {
+    var n = 0;
+    Array.prototype.slice.call(el.childNodes).forEach(function (nodo) {
+      if (nodo.nodeType === 3) {
+        var trozos = nodo.textContent.split(/( +)/);
+        var frag = document.createDocumentFragment();
+        trozos.forEach(function (t) {
+          if (!t) return;
+          if (/^ +$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var s = document.createElement('span');
+          s.className = 'pal';
+          s.textContent = t;
+          s.style.setProperty('--d', (n++ * 70) + 'ms');
+          frag.appendChild(s);
+        });
+        nodo.parentNode.replaceChild(frag, nodo);
+      } else if (nodo.nodeType === 1) {
+        nodo.classList.add('pal');
+        nodo.style.setProperty('--d', (n++ * 70) + 'ms');
+      }
+    });
+  }
+  var titulos = document.querySelectorAll('.palabras');
+  if (!menosMovimiento) titulos.forEach(partir);
+
+  // Elementos que aparecen al bajar, escalonados entre hermanos.
+  var aparecen = document.querySelectorAll('[data-aparece]');
+  aparecen.forEach(function (el) {
+    var hermanos = Array.prototype.filter.call(el.parentNode.children, function (h) { return h.hasAttribute('data-aparece'); });
+    var i = hermanos.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', Math.min(i * 90, 450) + 'ms');
+  });
+  if (menosMovimiento || !('IntersectionObserver' in window)) {
+    aparecen.forEach(function (el) { el.classList.add('visto'); });
+    titulos.forEach(function (el) { el.classList.add('visto'); });
+  } else {
+    var vigiaEntrada = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('visto');
+        vigiaEntrada.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    aparecen.forEach(function (el) { vigiaEntrada.observe(el); });
+    titulos.forEach(function (el) { vigiaEntrada.observe(el); });
+  }
+
+  // Luz que sigue al cursor en las piezas del mosaico.
+  document.querySelectorAll('.pieza').forEach(function (p) {
+    p.addEventListener('pointermove', function (e) {
+      var r = p.getBoundingClientRect();
+      p.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      p.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 })();
