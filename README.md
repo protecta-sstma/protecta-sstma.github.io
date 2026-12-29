@@ -26,4 +26,5 @@ Para cambiar un texto: editar `index.html`, hacer commit en `main` y esperar 1 o
 
 - Todo se sirve desde el propio dominio: la política de seguridad de contenido (CSP) en `index.html` bloquea scripts y recursos de otros sitios. Si algún día se agrega un script o un servicio externo, hay que ajustar la CSP.
 - Las cifras de la Res. 0312 (7, 21 y 60 estándares) y los tableros de ejemplo son ilustrativos; los tableros dicen "datos ficticios".
+- Citas: el botón abre un correo mientras `PAGINA_DE_CITAS` (en `js/sitio.js`) esté vacía. Al poner la dirección de Microsoft Bookings, cambian solos el botón, su texto y el aviso de datos del pie. Es un enlace, no un marco: la CSP no cambia.
 - El movimiento al desplazarse se apaga solo si la persona pidió menos movimiento en su sistema.
