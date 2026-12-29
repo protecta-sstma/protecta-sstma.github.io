@@ -301,7 +301,7 @@
 
   // Página de citas de Microsoft Bookings. Vacía: el botón abre un correo.
   // Al ponerla, cambian el texto, el botón y el aviso de datos. Es un enlace: la CSP no cambia.
-  var PAGINA_DE_CITAS = '';
+  var PAGINA_DE_CITAS = 'https://bookings.cloud.microsoft/book/MASEGTRA1@masegtra.onmicrosoft.com/';
   var botonCitas = document.getElementById('citas-boton');
   if (botonCitas && /^https:\/\/(outlook\.office(365)?\.com|bookings\.cloud\.microsoft)\//.test(PAGINA_DE_CITAS)) {
     botonCitas.href = PAGINA_DE_CITAS;
