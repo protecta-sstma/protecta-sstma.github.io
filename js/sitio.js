@@ -222,7 +222,7 @@
     fila.innerHTML = trozo + trozo;
   });
 
-  // Sus estándares: la misma regla de UKAN (standardsListFor, committeeFor y copasstSeats en @cca/shared).
+  // Sus estándares: la misma regla de UKAN (standardsListFor en @cca/shared).
   var trabajadores = document.getElementById('trabajadores');
   var deslizador = document.getElementById('trabajadores-rango');
   var clases = document.querySelectorAll('input[name="clase"]');
@@ -235,12 +235,6 @@
     if (clase >= 4 || n > 50) return 60;
     return n <= 10 ? 7 : 21;
   }
-  function representantes(n) {
-    if (n < 50) return 1;
-    if (n < 500) return 2;
-    if (n < 1000) return 3;
-    return 4;
-  }
   function claseElegida() {
     var v = 1;
     clases.forEach(function (c) { if (c.checked) v = Number(c.value); });
@@ -252,6 +246,15 @@
     if (n > 100000) n = 100000;
     return n;
   }
+  // El correo lleva el resultado solo si la persona usó la calculadora y decide enviarlo.
+  function llevarResultado(texto) {
+    document.querySelectorAll('[data-lleva-resultado]').forEach(function (a) {
+      var base = a.getAttribute('data-base') || a.getAttribute('href');
+      if (base.indexOf('mailto:') !== 0) return;
+      a.setAttribute('data-base', base);
+      a.setAttribute('href', base.replace('Resultado%20del%20estudio%3A%20', 'Resultado%20del%20estudio%3A%20' + encodeURIComponent(texto)));
+    });
+  }
   function calcular(animar) {
     if (!trabajadores || !rCalculo) return;
     var n = leerTrabajadores(), clase = claseElegida(), lista = listaPara(n, clase);
@@ -262,15 +265,7 @@
     else porque = 'por tener de 11 a 50 trabajadores y riesgo ' + ROMANOS[clase - 1];
     document.getElementById('dice-lista').innerHTML = 'A su empresa le aplican <b>' + lista + ' estándares mínimos</b>, ' + porque + '.';
     document.getElementById('norma-lista').textContent = 'Resolución 0312 de 2019, ' + ARTICULO[lista] + '.';
-    var comite = document.getElementById('comite'), normaComite = document.getElementById('norma-comite');
-    if (n >= 10) {
-      var r = representantes(n);
-      comite.textContent = 'COPASST, con ' + r + (r === 1 ? ' representante' : ' representantes') + ' por la empresa y ' + r + ' por los trabajadores, cada uno con suplente.';
-      normaComite.textContent = 'Resolución 2013 de 1986, artículos 1 y 2.';
-    } else {
-      comite.textContent = 'Vigía de Seguridad y Salud en el Trabajo, una persona.';
-      normaComite.textContent = 'Decreto 1295 de 1994, artículo 35.';
-    }
+    if (animar) llevarResultado(lista + ' estándares mínimos (' + n + (n === 1 ? ' trabajador' : ' trabajadores') + ', riesgo ' + ROMANOS[clase - 1] + ')');
     if (lista !== listaActual) {
       listaActual = lista;
       var items = estandaresDe(lista).map(function (i) { i.s = 'lista'; return i; });
@@ -302,6 +297,20 @@
     });
     clases.forEach(function (c) { c.addEventListener('change', function () { calcular(true); }); });
     calcular(false);
+  }
+
+  // Página de citas de Microsoft Bookings. Vacía: el botón abre un correo.
+  // Al ponerla, cambian el texto, el botón y el aviso de datos. Es un enlace: la CSP no cambia.
+  var PAGINA_DE_CITAS = '';
+  var botonCitas = document.getElementById('citas-boton');
+  if (botonCitas && /^https:\/\/(outlook\.office(365)?\.com|bookings\.cloud\.microsoft)\//.test(PAGINA_DE_CITAS)) {
+    botonCitas.href = PAGINA_DE_CITAS;
+    botonCitas.target = '_blank';
+    botonCitas.rel = 'noopener noreferrer';
+    botonCitas.removeAttribute('data-lleva-resultado');
+    botonCitas.textContent = 'Ver horarios disponibles';
+    document.getElementById('citas-texto').textContent = 'Elija el tema, el día y la hora. La cita queda en nuestro calendario y la confirmación le llega al correo.';
+    document.getElementById('citas-datos').hidden = false;
   }
 
   // Recorrido de UKAN, con una empresa de ejemplo de 21 estándares (datos ficticios).

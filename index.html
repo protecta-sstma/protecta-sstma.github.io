@@ -84,7 +84,7 @@
     <p class="bajada" data-aparece>Acompañamos a empresas privadas y entidades públicas de cualquier sector en Seguridad y Salud en el Trabajo y Medio Ambiente. Con UKAN, cada estándar que le aplica tiene su soporte, su responsable y su fecha.</p>
     <div class="acciones" data-aparece>
       <a class="pildora luz grande" href="#que-le-aplica">Conozca sus estándares</a>
-      <a class="pildora vidrio grande" href="mailto:contacto@masegtra.com?subject=Quiero%20conversar%20sobre%20el%20SG-SST%20de%20mi%20empresa&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Agendar una conversación</a>
+      <a class="pildora vidrio grande" href="#agendar">Agendar una cita</a>
     </div>
   </div>
 
@@ -115,7 +115,7 @@
         <rect x="658" y="170" width="10" height="12" rx="2"/><rect x="658" y="226" width="10" height="12" rx="2"/><rect x="658" y="258" width="10" height="12" rx="2"/>
       </g>
     </svg>
-    <div class="nucleo"><span class="palabra-ukan">UKAN</span><span class="sub">Res. 0312</span></div>
+    <div class="nucleo"><img class="palabra-ukan" src="img/ukan-fondo-oscuro.svg" width="3589" height="711" alt="UKAN"><span class="sub">Res. 0312</span></div>
     <ul class="nodos">
       <li class="n1"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3"/></svg></span><span class="txt">60 estándares</span></li>
       <li class="n2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2 2h9v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg></span><span class="txt">Soportes en su nube</span></li>
@@ -142,7 +142,7 @@
           <p class="dice" id="dice-lista">A su empresa le aplican <b>21 estándares mínimos</b>, por tener de 11 a 50 trabajadores y riesgo I.</p>
           <dl class="datos-norma">
             <div><dt>Norma</dt><dd id="norma-lista">Resolución 0312 de 2019, artículo 9.</dd></div>
-            <div><dt>Comité</dt><dd><span id="comite">COPASST, con 1 representante por la empresa y 1 por los trabajadores, cada uno con suplente.</span><small id="norma-comite">Resolución 2013 de 1986, artículos 1 y 2.</small></dd></div>
+            <div><dt>Sistema</dt><dd>Decreto 1072 de 2015, capítulo 2.2.4.6.</dd></div>
           </dl>
         </div>
       </div>
@@ -179,6 +179,42 @@
       </div>
     </div>
     <p class="nota">Las unidades de producción agropecuaria con 10 o menos trabajadores tienen sus propios estándares. Esta guía no reemplaza la revisión de su caso: en la conversación inicial lo confirmamos.</p>
+    <div class="estructura" id="decreto-1072" aria-labelledby="titulo-estructura" role="group">
+      <h3 id="titulo-estructura" data-aparece>Estructura del SG-SST según el Decreto 1072 de 2015</h3>
+      <p class="estructura-baja" data-aparece>La Resolución 0312 dice qué estándares cumplir. El Decreto 1072 define las seis partes del sistema que los sostiene.</p>
+      <ol class="partes">
+        <li data-aparece>
+          <h4>Política</h4>
+          <p>Compromiso de la empresa con la SST, firmado y comunicado, con sus objetivos.</p>
+          <small>Artículos 2.2.4.6.5 a 2.2.4.6.7</small>
+        </li>
+        <li data-aparece>
+          <h4>Organización</h4>
+          <p>Obligaciones y responsabilidades, capacitación, documentos y comunicación.</p>
+          <small>Artículos 2.2.4.6.8 a 2.2.4.6.14</small>
+        </li>
+        <li data-aparece>
+          <h4>Planificación</h4>
+          <p>Peligros y riesgos, evaluación inicial, plan de trabajo, objetivos e indicadores.</p>
+          <small>Artículos 2.2.4.6.15 a 2.2.4.6.22</small>
+        </li>
+        <li data-aparece>
+          <h4>Aplicación</h4>
+          <p>Medidas de control, emergencias, gestión del cambio, compras y contratación.</p>
+          <small>Artículos 2.2.4.6.23 a 2.2.4.6.28</small>
+        </li>
+        <li data-aparece>
+          <h4>Auditoría y revisión</h4>
+          <p>Auditoría anual, revisión por la alta dirección e investigación de accidentes.</p>
+          <small>Artículos 2.2.4.6.29 a 2.2.4.6.32</small>
+        </li>
+        <li data-aparece>
+          <h4>Mejoramiento</h4>
+          <p>Acciones preventivas y correctivas, y mejora continua.</p>
+          <small>Artículos 2.2.4.6.33 y 2.2.4.6.34</small>
+        </li>
+      </ol>
+    </div>
   </div>
   <div class="cinta" aria-hidden="true"><div class="fila" id="fila-1"></div><div class="fila al-reves" id="fila-2"></div></div>
 </section>
@@ -206,13 +242,18 @@
         </div>
         <h3>Sistema de Gestión SST</h3>
         <p>Diseño, implementación y seguimiento del SG-SST conforme al Decreto 1072 de 2015 y la Resolución 0312 de 2019.</p>
-        <ul class="trazos"><li>Autoevaluación y plan de mejoramiento</li><li>Plan anual, COPASST o Vigía y Comité de Convivencia</li></ul>
+        <h4 class="lista-tit">Servicios</h4>
+        <ul class="trazos">
+          <li>Asesoría en diseño del SG-SST personalizado</li>
+          <li>Asesoría en implementación del SG-SST personalizado</li>
+          <li>Auditoría interna del SG-SST: ISO 45001, ISO 14001 e ISO 9001</li>
+        </ul>
+        <a class="ver-mas" href="#decreto-1072">Ver la estructura del Decreto 1072</a>
       </article>
       <article class="pieza" data-aparece>
         <div class="escena ondas" aria-hidden="true"><i></i><i></i><i></i><span class="gota"></span></div>
         <h3>Gestión ambiental</h3>
         <p>Seguimiento al cumplimiento ambiental de su operación y de sus programas, con evidencias organizadas por periodo.</p>
-        <ul class="trazos"><li>Control de evidencias ambientales</li><li>Seguimiento a observaciones</li></ul>
       </article>
       <article class="pieza ancha" data-aparece>
         <div class="escena informe" aria-hidden="true">
@@ -221,7 +262,6 @@
         </div>
         <h3>Auditoría interna e informes</h3>
         <p>Revisión independiente antes de entregar, y el informe <span class="nw">SST-MA</span> consolidado para directivos, auditores o la entidad contratante.</p>
-        <ul class="trazos"><li>Lista de faltantes con responsable</li><li>Informe con estructura común</li></ul>
       </article>
     </div>
   </div>
@@ -239,25 +279,21 @@
         <p class="que"><span class="letra">P</span>Planear · 22 estándares</p>
         <h3>Diagnóstico y plan</h3>
         <p>Conversamos sobre su empresa, hacemos la autoevaluación de la Res.&nbsp;0312 y acordamos prioridades.</p>
-        <ul class="trazos"><li>Responsable del SG-SST, política y objetivos</li><li>COPASST o Vigía y Comité de Convivencia</li><li>Plan anual de trabajo firmado</li></ul>
       </li>
       <li class="etapa" data-k="H" data-aparece>
         <p class="que"><span class="letra">H</span>Hacer · 30 estándares</p>
         <h3>Implementación con soporte</h3>
         <p>Ponemos en marcha lo que falta y ordenamos cada evidencia en su propia nube.</p>
-        <ul class="trazos"><li>Evaluaciones médicas y condiciones de salud</li><li>Matriz de peligros y medidas de control</li><li>Plan de emergencias y brigada</li></ul>
       </li>
       <li class="etapa" data-k="V" data-aparece>
         <p class="que"><span class="letra">V</span>Verificar · 4 estándares</p>
         <h3>Seguimiento cada periodo</h3>
-        <p>Revisamos indicadores y faltantes antes de que lleguen el auditor o la ARL.</p>
-        <ul class="trazos"><li>Indicadores del SG-SST</li><li>Auditoría y revisión por la alta dirección</li></ul>
+        <p>Revisamos el seguimiento y la trazabilidad de los indicadores, e identificamos y verificamos las desviaciones para solucionarlas antes de la visita de entidades gubernamentales o privadas: Ministerio del Trabajo, ARL, proveedores o entidades certificadoras.</p>
       </li>
       <li class="etapa" data-k="A" data-aparece>
         <p class="que"><span class="letra">A</span>Actuar · 4 estándares</p>
         <h3>Mejora que se nota</h3>
-        <p>Con el informe, el plan de mejoramiento y las acciones correctivas, ajustamos lo que se repite.</p>
-        <ul class="trazos"><li>Acciones preventivas y correctivas</li><li>Plan de mejoramiento con responsable y fecha</li></ul>
+        <p>Con las desviaciones claramente identificadas, su empresa puede definir su plan de acción, aplicarlo y generar mejora continua en su SG-SST.</p>
       </li>
     </ol>
   </div>
@@ -283,7 +319,7 @@
 <section class="claro ukan-sec" id="ukan" aria-labelledby="titulo-ukan">
   <div class="contenedor">
     <div class="cabeza-sec centro-txt">
-      <div class="ukan-cab" data-aparece><span class="palabra-ukan">UKAN</span><span class="estado-piloto">Plataforma de MASEGTRA · pilotos en 2027</span></div>
+      <div class="ukan-cab" data-aparece><span class="ficha-ukan"><img class="palabra-ukan" src="img/ukan-fondo-oscuro.svg" width="3589" height="711" alt="UKAN"></span><span class="estado-piloto">Plataforma de MASEGTRA · pilotos en 2027</span></div>
       <h2 id="titulo-ukan" class="palabras">El cumplimiento se ve</h2>
       <p data-aparece>Estas pantallas muestran el diseño de UKAN con una empresa de ejemplo de 21 estándares. Los datos son ficticios.</p>
     </div>
@@ -298,7 +334,7 @@
     <p class="explica" id="texto-panel" hidden>Lo estamos construyendo: el equipo de MASEGTRA verá el avance de cada cliente solo en cifras, nunca sus documentos ni los datos de su personal.</p>
 
     <div class="ventana" data-aparece><figure class="app" aria-label="Pantallas de UKAN con datos ficticios">
-      <div class="app-barra"><span class="palabra-ukan">UKAN</span><span id="barra-cuenta">Empresa de ejemplo S.A.S.</span><span class="ficticio">Datos ficticios</span></div>
+      <div class="app-barra"><img class="palabra-ukan" src="img/ukan-fondo-claro.svg" width="3589" height="711" alt="UKAN"><span id="barra-cuenta">Empresa de ejemplo S.A.S.</span><span class="ficticio">Datos ficticios</span></div>
       <div class="app-main">
 
         <div class="vista" id="vista-inicio" role="tabpanel" aria-labelledby="pestana-inicio" tabindex="0">
@@ -393,13 +429,15 @@
         <span class="inicial" aria-hidden="true">VA</span>
         <h3>Viviana Aldana</h3>
         <p class="rol">Cofundadora · Dirección <span class="nw">SST-MA</span></p>
-        <p>Profesional en Seguridad y Salud en el Trabajo con licencia vigente desde 2017, especialista en SST y tecnóloga en control ambiental. Auditora interna en ISO 9001, ISO 45001 e ISO 14001. Nueve años en construcción, principalmente en interventorías de obra pública, como inspectora, residente y especialista <span class="nw">SST-MA</span>. Diseña el Modelo MASEGTRA: la estructura estándar de control e informe <span class="nw">SST-MA</span>.</p>
+        <p>Administradora en Seguridad y Salud en el Trabajo, con licencia vigente, y especialista en planeación ambiental y manejo de recursos naturales. Auditora interna en ISO 45001, ISO 14001 e ISO 9001.</p>
+        <p>Más de 10 años en la coordinación y dirección de SG-SST en diferentes sectores económicos. Diseña el Modelo MASEGTRA, nuestra estructura de control e informe <span class="nw">SST-MA</span>.</p>
       </article>
       <article class="persona" data-aparece>
         <span class="inicial" aria-hidden="true">BD</span>
         <h3>Brian Daza</h3>
         <p class="rol">Cofundador · Tecnología</p>
-        <p>Ingeniero de sistemas y tecnólogo electrónico, con 12 años en operación de tecnología y liderazgo de equipos. Dirige la plataforma y la seguridad de la información.</p>
+        <p>Ingeniero de sistemas.</p>
+        <p>Más de 12 años en procesos de liderazgo de servicios de tecnología para múltiples sectores. Dirige la plataforma UKAN y la seguridad de la información.</p>
       </article>
     </div>
   </div>
@@ -424,16 +462,18 @@
         <p>En su propia nube. UKAN guarda estados, aprobaciones y referencias a los archivos, no copias. Los primeros pilotos funcionan con Microsoft 365; si su empresa usa otra nube, escríbanos.</p>
       </details>
       <details data-aparece>
-        <summary>¿Atienden proyectos de obra y contratistas?</summary>
-        <p>Sí, con nuestra consultoría. La versión inicial de UKAN cubre el sistema de gestión de la empresa según la Res.&nbsp;0312; el control por proyecto y por contratista llega en un módulo posterior.</p>
+        <summary>¿Atienden empresas o proyectos de cualquier sector?</summary>
+        <p>Sí, somos multisectoriales. Con nuestra consultoría atendemos:</p>
+        <ul class="trazos">
+          <li>Empresas de productos y servicios</li>
+          <li>Sector de obra civil</li>
+          <li>Sector servicios</li>
+          <li>Sector agroindustrial</li>
+        </ul>
       </details>
       <details data-aparece>
         <summary>¿Qué es el programa de pilotos fundadores?</summary>
         <p>Un grupo limitado de organizaciones que empiezan con UKAN en el primer trimestre de 2027, con acompañamiento directo de nuestro equipo. Escríbanos para conocer las condiciones.</p>
-      </details>
-      <details data-aparece>
-        <summary>¿Cómo empezamos?</summary>
-        <p>Escríbanos con el número de trabajadores, la clase de riesgo y las sedes de su empresa. Le respondemos con una propuesta para empezar.</p>
       </details>
     </div>
   </div>
@@ -445,14 +485,15 @@
     <div class="contacto">
       <div>
         <h2 id="titulo-contacto" class="palabras">Hablemos de su empresa</h2>
-        <p>Cuéntenos cómo está su SG-SST y a quién reporta. Le respondemos con una propuesta para empezar.</p>
+        <p>Escríbanos a este correo electrónico con el resultado de su estudio en MASEGTRA, que obtiene en <a href="#que-le-aplica">Sus estándares</a>, y el sector económico al que pertenece. Si lo desea, cuéntenos a quién debe reportar o cuál es su objetivo en el desarrollo del SG-SST.</p>
         <ul class="pistas" aria-label="Datos que nos ayudan a responder más rápido">
           <li>Número de trabajadores</li>
           <li>Clase de riesgo</li>
-          <li>Ciudades o sedes</li>
+          <li>Sector económico</li>
+          <li>Ciudades, sedes o proyectos</li>
         </ul>
         <div class="acciones">
-          <a class="pildora oscura grande" href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
+          <a class="pildora oscura grande" data-lleva-resultado href="mailto:contacto@masegtra.com?subject=Consulta%20desde%20el%20sitio%20web&amp;body=Empresa%3A%20%0D%0ASector%20econ%C3%B3mico%3A%20%0D%0AResultado%20del%20estudio%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%2C%20sedes%20o%20proyectos%3A%20%0D%0A%C2%BFQu%C3%A9%20necesita%3F%3A%20">Escribir un correo</a>
           <a class="correo" href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>
         </div>
       </div>
@@ -460,8 +501,21 @@
         <p class="chip"><span class="punto"></span>Cupos limitados</p>
         <h3>Programa de pilotos fundadores</h3>
         <p>Un grupo limitado de organizaciones empieza con UKAN en el primer trimestre de 2027, con acompañamiento directo de nuestro equipo.</p>
-        <a class="pildora luz" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%20o%20sedes%3A%20">Quiero ser piloto</a>
+        <a class="pildora luz" href="mailto:contacto@masegtra.com?subject=Programa%20de%20pilotos%20fundadores&amp;body=Empresa%3A%20%0D%0AN%C3%BAmero%20de%20trabajadores%3A%20%0D%0AClase%20de%20riesgo%20(I%20a%20V)%3A%20%0D%0ACiudades%2C%20sedes%20o%20proyectos%3A%20">Quiero ser piloto</a>
       </div>
+    </div>
+    <div class="citas" id="agendar">
+      <div class="mes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h3>Agende una cita con nosotros</h3>
+        <p id="citas-texto">Elija el tema y escríbanos el día y la hora que prefiere. Le confirmamos la cita por correo.</p>
+        <ul class="trazos">
+          <li>Consultoría para su SG-SST</li>
+          <li>Resolución de dudas, en un espacio virtual</li>
+          <li>Conocer UKAN u otro tema</li>
+        </ul>
+      </div>
+      <a class="pildora luz grande" id="citas-boton" data-lleva-resultado href="mailto:contacto@masegtra.com?subject=Quiero%20agendar%20una%20cita&amp;body=Tema%20(consultor%C3%ADa%2C%20resoluci%C3%B3n%20de%20dudas%20u%20otro)%3A%20%0D%0AD%C3%ADa%20y%20hora%20que%20prefiere%3A%20%0D%0AEmpresa%3A%20%0D%0ASector%20econ%C3%B3mico%3A%20%0D%0AResultado%20del%20estudio%3A%20">Agendar una cita</a>
     </div>
   </div>
 </section>
@@ -484,7 +538,12 @@
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <p class="datos-personales"><strong>Tratamiento de datos personales.</strong> Este sitio no usa formularios que envíen datos, cookies ni herramientas de seguimiento, y sirve sus fuentes, imágenes y código desde este mismo dominio. Si nos escribe, usamos sus datos solo para responder su consulta, conforme a la Ley 1581 de 2012. Puede pedir que los actualicemos o eliminemos escribiendo a <a href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>.</p>
+    <ul class="garantias" aria-label="Seguridad del sitio">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Conexión cifrada HTTPS</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16"/></svg>Sin herramientas de seguimiento</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3 8-7.5 9.5-4.5-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Habeas data: Ley 1581 de 2012</li>
+    </ul>
+    <p class="datos-personales"><strong>Tratamiento de datos personales (habeas data).</strong> Tratamos sus datos conforme a la Ley 1581 de 2012 y el Decreto 1074 de 2015. Si nos escribe o pide una cita, usamos su nombre, su correo y lo que nos cuente solo para responderle y atenderla. Puede conocer, actualizar, corregir o eliminar sus datos, o retirar su autorización, escribiendo a <a href="mailto:contacto@masegtra.com">contacto@masegtra.com</a>. Este sitio no usa formularios propios que envíen datos, cookies ni herramientas de seguimiento, y sirve sus fuentes, imágenes y código desde este mismo dominio.<span id="citas-datos" hidden> Las citas se agendan en una página de Microsoft Bookings, que guarda los datos en la cuenta de Microsoft 365 de MASEGTRA.</span></p>
   </div>
 </footer>
 </body>
