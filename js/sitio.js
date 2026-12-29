@@ -311,6 +311,12 @@
     botonCitas.textContent = 'Ver horarios disponibles';
     document.getElementById('citas-texto').textContent = 'Elija el tema, el día y la hora. La cita queda en nuestro calendario y la confirmación le llega al correo.';
     document.getElementById('citas-datos').hidden = false;
+    // Los demás botones de citas abren la misma página, sin un clic de más.
+    document.querySelectorAll('[data-abre-citas]').forEach(function (a) {
+      a.href = PAGINA_DE_CITAS;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
   }
 
   // Recorrido de UKAN, con una empresa de ejemplo de 21 estándares (datos ficticios).
