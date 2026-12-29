@@ -311,11 +311,11 @@
     botonCitas.textContent = 'Ver horarios disponibles';
     document.getElementById('citas-texto').textContent = 'Elija el tema, el día y la hora. La cita queda en nuestro calendario y la confirmación le llega al correo.';
     document.getElementById('citas-datos').hidden = false;
-    // Los demás botones de citas abren la misma página, sin un clic de más.
+  } else {
+    // Los demás botones de citas traen la dirección en index.html; sin página de citas, bajan a la sección.
     document.querySelectorAll('[data-abre-citas]').forEach(function (a) {
-      a.href = PAGINA_DE_CITAS;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      a.setAttribute('href', '#agendar');
+      a.removeAttribute('target');
     });
   }
 
