@@ -24,6 +24,7 @@ Para cambiar un texto: editar `index.html`, hacer commit en `main` y esperar 1 o
 
 ## Reglas del sitio
 
+- Al cambiar `css/sitio.css` o `js/sitio.js`, cambiar también su `?v=` en `index.html` (los 8 primeros caracteres de su SHA-256). Los navegadores guardan esos archivos 4 horas y, sin ese cambio, quien ya visitó el sitio ve la página nueva con el código viejo.
 - Todo se sirve desde el propio dominio: la política de seguridad de contenido (CSP) en `index.html` bloquea scripts y recursos de otros sitios. Si algún día se agrega un script o un servicio externo, hay que ajustar la CSP.
 - Las cifras de la Res. 0312 (7, 21 y 60 estándares) y los tableros de ejemplo son ilustrativos; los tableros dicen "datos ficticios".
 - Citas: el botón abre un correo mientras `PAGINA_DE_CITAS` (en `js/sitio.js`) esté vacía. Al poner la dirección de Microsoft Bookings, cambian solos el botón, su texto y el aviso de datos del pie. Es un enlace, no un marco: la CSP no cambia.
