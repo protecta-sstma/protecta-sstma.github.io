@@ -211,7 +211,7 @@ input[type="range"]{width:100%;margin-top:16px;accent-color:var(--naranja)}
 .fila{display:flex;gap:10px;width:max-content}
 .fila span{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:14.5px;color:var(--tinta);white-space:nowrap;box-shadow:0 1px 2px rgb(15 26 43 / 5%)}
 .fila b{font-weight:650;font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--papel);color:var(--suave)}
-@media (prefers-reduced-motion:no-preference){.js .fila{animation:cinta 70s linear infinite}.js .fila.al-reves{animation-direction:reverse;animation-duration:84s}}
+@media (prefers-reduced-motion:no-preference){.js .fila{animation:cinta 140s linear infinite}.js .fila.al-reves{animation-direction:reverse;animation-duration:168s}}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
 /* Servicios: mosaico con una escena por pieza */
